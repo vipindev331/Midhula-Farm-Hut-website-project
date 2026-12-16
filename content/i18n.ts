@@ -1,0 +1,210 @@
+// English and Malayalam text for the homepage.
+export type Lang = "en" | "ml";
+
+const en = {
+  skip: "Skip to content",
+  nav: { home: "Home", fish: "Products", farm: "Our Farm", videos: "Videos", contact: "Contact" },
+  menu: "Menu",
+  close: "Close menu",
+  order: "Order on WhatsApp",
+  langLabel: "Language",
+
+  hero: {
+    eyebrow: "Farm-bred guppies · Thrissur, Kerala",
+    tagline: "Find your need and feel the reality",
+    taglineAlt: "നിങ്ങളുടെ ആവശ്യം കണ്ടെത്തൂ, യാഥാർത്ഥ്യം അനുഭവിക്കൂ",
+    body: "Ornamental and edible fish from our family ponds, at prices that make sense. Packed with care and shipped safely across India.",
+    seeFish: "See our fish",
+    hint: "Tap the pond",
+  },
+
+  trust: [
+    { title: "Farm-bred", text: "Raised in our own ponds and tanks" },
+    { title: "Healthy stock", text: "Active, well-fed fish" },
+    { title: "Safe courier", text: "Delivered across India" },
+    { title: "Affordable prices", text: "Fair rates for every hobbyist" },
+  ],
+
+  fish: {
+    kicker: "Featured fish",
+    title: "Fresh from our ponds",
+    body: "A few favourites from the farm. Tap Enquire and we reply on WhatsApp with today's stock and price.",
+    enquire: "Enquire",
+    price: "Message for price",
+    viewAll: "View all products",
+    allTitle: "All our products",
+    allBody: "Every fish, food and supply we have. Tap one for photos and details.",
+    all: "All",
+    search: "Search items",
+    none: "No items match your search.",
+    count: "{n} items",
+    lowStock: "Few left",
+    inStock: "In stock",
+    back: "All products",
+    orderThis: "Order this on WhatsApp",
+    details: "View details",
+    noDescription: "Message us on WhatsApp for details, today's stock and delivery to your place.",
+    delivery: "Packed with care and sent by safe courier anywhere in India.",
+    outOfStock: "Out of stock",
+    empty: "Our fish list is being updated. Message us on WhatsApp for today's stock and prices.",
+    categories: { guppy: "Guppy", swordtail: "Swordtail", fry: "Fry", food: "Fish food" },
+  },
+
+  story: {
+    kicker: "Our story",
+    title: "A family farm in Thrissur",
+    body: [
+      "Midhula Farm Hut is a family-run fish farm at Chembuchira, Mupliyam, in Thrissur district. We breed guppies, swordtails and other ornamental and edible fish in our own ponds and tanks.",
+      "Every fish is raised on the farm and every order is packed by hand, so it reaches you lively, wherever you are in India.",
+    ],
+    points: ["Bred on our own farm", "Packed by hand", "Orders on WhatsApp and Instagram"],
+  },
+
+  instagram: {
+    kicker: "From the farm",
+    title: "Life at the ponds",
+    body: "New batches, feeding time and daily life at the farm, on our Instagram.",
+    follow: "Follow on Instagram",
+    view: "View on Instagram",
+  },
+
+  videos: {
+    kicker: "Watch us on YouTube",
+    title: "See the farm in action",
+    body: "Breeding notes, fry batches and fish food, mostly in Malayalam.",
+    play: "Play video",
+    channel: "Visit the channel",
+    watch: "Watch on YouTube",
+  },
+
+  how: {
+    kicker: "How to order",
+    title: "Three easy steps",
+    steps: [
+      { title: "Choose your fish", text: "Look through the fish here or on our Instagram." },
+      { title: "Message us on WhatsApp", text: "Tell us the fish and how many. We confirm stock and price." },
+      { title: "Receive by safe courier", text: "Packed with care and sent anywhere in India." },
+    ],
+  },
+
+  visit: {
+    kicker: "Visit the farm",
+    title: "Come and pick your fish",
+    body: "You are welcome to see the ponds and choose your fish in person. Message us before you come.",
+    address: "Address",
+    directions: "Get directions",
+    map: "Open in Google Maps",
+  },
+
+  footer: {
+    rights: "All rights reserved.",
+    follow: "Follow us",
+    email: "Email",
+  },
+};
+
+export type Dictionary = typeof en;
+
+const ml: Dictionary = {
+  skip: "ഉള്ളടക്കത്തിലേക്ക് പോകൂ",
+  nav: { home: "ഹോം", fish: "ഉൽപ്പന്നങ്ങൾ", farm: "ഞങ്ങളുടെ ഫാം", videos: "വീഡിയോകൾ", contact: "ബന്ധപ്പെടുക" },
+  menu: "മെനു",
+  close: "മെനു അടയ്ക്കുക",
+  order: "വാട്സ്ആപ്പിൽ ഓർഡർ ചെയ്യൂ",
+  langLabel: "ഭാഷ",
+
+  hero: {
+    eyebrow: "ഫാമിൽ വളർത്തിയ ഗപ്പികൾ · തൃശൂർ, കേരളം",
+    tagline: "Find your need and feel the reality",
+    taglineAlt: "നിങ്ങളുടെ ആവശ്യം കണ്ടെത്തൂ, യാഥാർത്ഥ്യം അനുഭവിക്കൂ",
+    body: "ഞങ്ങളുടെ കുടുംബ കുളങ്ങളിൽ നിന്നുള്ള അലങ്കാര മത്സ്യങ്ങളും ഭക്ഷ്യ മത്സ്യങ്ങളും, ന്യായമായ വിലയിൽ. ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് ഇന്ത്യയിലെവിടെയും സുരക്ഷിതമായി എത്തിക്കുന്നു.",
+    seeFish: "ഞങ്ങളുടെ മീനുകൾ കാണൂ",
+    hint: "കുളത്തിൽ തൊട്ടുനോക്കൂ",
+  },
+
+  trust: [
+    { title: "ഫാമിൽ വളർത്തിയത്", text: "സ്വന്തം കുളങ്ങളിലും ടാങ്കുകളിലും" },
+    { title: "ആരോഗ്യമുള്ള മീനുകൾ", text: "ഉന്മേഷമുള്ള, നന്നായി പരിപാലിച്ചവ" },
+    { title: "സുരക്ഷിത കൊറിയർ", text: "ഇന്ത്യയിലെവിടെയും എത്തിക്കുന്നു" },
+    { title: "താങ്ങാവുന്ന വില", text: "എല്ലാവർക്കും ന്യായമായ നിരക്ക്" },
+  ],
+
+  fish: {
+    kicker: "പ്രധാന മീനുകൾ",
+    title: "ഞങ്ങളുടെ കുളങ്ങളിൽ നിന്ന് നേരിട്ട്",
+    body: "ഫാമിലെ ചില പ്രിയപ്പെട്ടവ. 'അന്വേഷിക്കൂ' അമർത്തിയാൽ ഇന്നത്തെ സ്റ്റോക്കും വിലയും വാട്സ്ആപ്പിൽ അറിയിക്കാം.",
+    enquire: "അന്വേഷിക്കൂ",
+    price: "വിലയ്ക്ക് മെസേജ് ചെയ്യൂ",
+    viewAll: "എല്ലാ ഉൽപ്പന്നങ്ങളും കാണൂ",
+    allTitle: "ഞങ്ങളുടെ എല്ലാ ഉൽപ്പന്നങ്ങളും",
+    allBody: "ഞങ്ങളുടെ എല്ലാ മീനുകളും തീറ്റയും സാധനങ്ങളും. ഫോട്ടോകൾക്കും വിശദാംശങ്ങൾക്കും ഒന്നിൽ തൊടൂ.",
+    all: "എല്ലാം",
+    search: "ഉൽപ്പന്നം തിരയൂ",
+    none: "നിങ്ങൾ തിരഞ്ഞ ഉൽപ്പന്നം കണ്ടെത്തിയില്ല.",
+    count: "{n} എണ്ണം",
+    lowStock: "കുറച്ചെണ്ണം മാത്രം",
+    inStock: "സ്റ്റോക്കുണ്ട്",
+    back: "എല്ലാ ഉൽപ്പന്നങ്ങളും",
+    orderThis: "ഇത് വാട്സ്ആപ്പിൽ ഓർഡർ ചെയ്യൂ",
+    details: "വിശദാംശങ്ങൾ കാണൂ",
+    noDescription: "വിശദാംശങ്ങൾക്കും ഇന്നത്തെ സ്റ്റോക്കിനും ഡെലിവറിക്കും വാട്സ്ആപ്പിൽ മെസേജ് ചെയ്യൂ.",
+    delivery: "ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് സുരക്ഷിത കൊറിയറിൽ ഇന്ത്യയിലെവിടെയും അയയ്ക്കുന്നു.",
+    outOfStock: "സ്റ്റോക്കില്ല",
+    empty: "മീനുകളുടെ ലിസ്റ്റ് പുതുക്കിക്കൊണ്ടിരിക്കുന്നു. ഇന്നത്തെ സ്റ്റോക്കും വിലയും അറിയാൻ വാട്സ്ആപ്പിൽ മെസേജ് ചെയ്യൂ.",
+    categories: { guppy: "ഗപ്പി", swordtail: "സ്വോർഡ്ടെയിൽ", fry: "കുഞ്ഞുങ്ങൾ", food: "മീൻ തീറ്റ" },
+  },
+
+  story: {
+    kicker: "ഞങ്ങളുടെ കഥ",
+    title: "തൃശൂരിലെ ഒരു കുടുംബ ഫാം",
+    body: [
+      "തൃശൂർ ജില്ലയിലെ മുപ്ലിയം ചെമ്പുച്ചിറയിൽ ഒരു കുടുംബം നടത്തുന്ന മത്സ്യ ഫാമാണ് Midhula Farm Hut. ഗപ്പികളും സ്വോർഡ്ടെയിലുകളും മറ്റ് അലങ്കാര, ഭക്ഷ്യ മത്സ്യങ്ങളും ഞങ്ങളുടെ സ്വന്തം കുളങ്ങളിലും ടാങ്കുകളിലും വളർത്തുന്നു.",
+      "ഓരോ മീനും ഫാമിൽ തന്നെ വളർത്തുന്നു, ഓരോ ഓർഡറും കൈകൊണ്ട് പാക്ക് ചെയ്യുന്നു. അതുകൊണ്ട് ഇന്ത്യയിൽ എവിടെയായാലും മീനുകൾ ഉന്മേഷത്തോടെ നിങ്ങളിലെത്തും.",
+    ],
+    points: ["സ്വന്തം ഫാമിൽ ബ്രീഡ് ചെയ്തവ", "കൈകൊണ്ട് പാക്ക് ചെയ്യുന്നു", "വാട്സ്ആപ്പിലും ഇൻസ്റ്റഗ്രാമിലും ഓർഡർ"],
+  },
+
+  instagram: {
+    kicker: "ഫാമിൽ നിന്ന്",
+    title: "കുളക്കരയിലെ ദിവസങ്ങൾ",
+    body: "പുതിയ ബാച്ചുകൾ, തീറ്റ സമയം, ഫാമിലെ ദിവസങ്ങൾ — ഞങ്ങളുടെ ഇൻസ്റ്റഗ്രാമിൽ.",
+    follow: "ഇൻസ്റ്റഗ്രാമിൽ ഫോളോ ചെയ്യൂ",
+    view: "ഇൻസ്റ്റഗ്രാമിൽ കാണൂ",
+  },
+
+  videos: {
+    kicker: "യൂട്യൂബിൽ കാണൂ",
+    title: "ഫാമിലെ കാഴ്ചകൾ",
+    body: "ബ്രീഡിംഗ്, മീൻ കുഞ്ഞുങ്ങൾ, മീൻ തീറ്റ — കൂടുതലും മലയാളത്തിൽ.",
+    play: "വീഡിയോ പ്ലേ ചെയ്യൂ",
+    channel: "ചാനൽ സന്ദർശിക്കൂ",
+    watch: "യൂട്യൂബിൽ കാണൂ",
+  },
+
+  how: {
+    kicker: "എങ്ങനെ ഓർഡർ ചെയ്യാം",
+    title: "മൂന്ന് എളുപ്പ വഴികൾ",
+    steps: [
+      { title: "മീൻ തിരഞ്ഞെടുക്കൂ", text: "ഇവിടെയോ ഞങ്ങളുടെ ഇൻസ്റ്റഗ്രാമിലോ നോക്കി ഇഷ്ടമുള്ളത് കണ്ടെത്തൂ." },
+      { title: "വാട്സ്ആപ്പിൽ മെസേജ് ചെയ്യൂ", text: "മീനും എണ്ണവും പറയൂ. സ്റ്റോക്കും വിലയും ഞങ്ങൾ അറിയിക്കും." },
+      { title: "സുരക്ഷിത കൊറിയറിൽ കൈപ്പറ്റൂ", text: "ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് ഇന്ത്യയിലെവിടെയും അയയ്ക്കുന്നു." },
+    ],
+  },
+
+  visit: {
+    kicker: "ഫാം സന്ദർശിക്കൂ",
+    title: "നേരിട്ട് വന്ന് മീൻ തിരഞ്ഞെടുക്കൂ",
+    body: "കുളങ്ങൾ കാണാനും മീനുകളെ നേരിട്ട് തിരഞ്ഞെടുക്കാനും സ്വാഗതം. വരുന്നതിന് മുമ്പ് ഒരു മെസേജ് അയയ്ക്കൂ.",
+    address: "വിലാസം",
+    directions: "വഴി കാണൂ",
+    map: "ഗൂഗിൾ മാപ്പിൽ തുറക്കൂ",
+  },
+
+  footer: {
+    rights: "എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.",
+    follow: "ഫോളോ ചെയ്യൂ",
+    email: "ഇമെയിൽ",
+  },
+};
+
+export const dictionaries: Record<Lang, Dictionary> = { en, ml };

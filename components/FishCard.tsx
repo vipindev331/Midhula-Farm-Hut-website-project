@@ -1,0 +1,104 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import type { Fish } from "@/content/fish";
+import { useLang } from "@/lib/language";
+import { enquiryLink } from "@/lib/whatsapp";
+import { Button } from "./Button";
+import { FishArt } from "./FishArt";
+import { WhatsAppIcon } from "./Icons";
+
+const glow: Record<string, string> = {
+  guppy: "rgba(214,51,143,0.22)",
+  swordtail: "rgba(255,110,70,0.2)",
+  fry: "rgba(47,111,214,0.25)",
+  food: "rgba(61,170,79,0.22)",
+};
+
+/** A product card: tap opens /products/[slug], Enquire opens WhatsApp. */
+export function FishCard({ fish }: { fish: Fish }) {
+  const { t, lang } = useLang();
+  const accent = fish.art.kind === "guppy" || fish.art.kind === "swordtail" ? fish.art.tail[1] : undefined;
+  return (
+    <article className="card group relative flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-magenta/60 hover:shadow-[0_20px_60px_-20px_rgba(214,51,143,0.45)]">
+      <div
+        className="relative aspect-[4/3] overflow-hidden"
+        style={{
+          background: `radial-gradient(70% 70% at 50% 55%, ${accent ? `${accent}40` : glow[fish.category]}, transparent 70%), radial-gradient(120% 100% at 50% 0%, #1a1a24, #0d0d13)`,
+        }}
+      >
+        {fish.image ? (
+          <Image
+            src={fish.image}
+            alt={fish.name.en}
+            fill
+            sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        ) : (
+          <>
+            <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 400 300" aria-hidden>
+              <g fill="none" stroke="#7aa7f0" strokeOpacity="0.35">
+                <ellipse className="pond-ring" cx="200" cy="230" rx="60" ry="14" />
+                <ellipse className="pond-ring" style={{ animationDelay: "-2s" }} cx="200" cy="230" rx="60" ry="14" />
+              </g>
+            </svg>
+            <FishArt
+              art={fish.art}
+              className="absolute inset-[8%] h-[84%] w-[84%] transition-transform duration-700 group-hover:scale-105"
+            />
+          </>
+        )}
+        <span className="absolute top-3 left-3 rounded-full border border-white/10 bg-pond/70 px-3 py-1 text-[0.7rem] font-semibold tracking-wide text-silver backdrop-blur">
+          {fish.group ? fish.group[lang] : t.fish.categories[fish.category]}
+        </span>
+        {fish.stock !== "in_stock" ? (
+          <span
+            className={`absolute top-3 right-3 rounded-full px-3 py-1 text-[0.7rem] font-semibold backdrop-blur ${
+              fish.stock === "out_of_stock" ? "bg-[#ff4d5e]/25 text-[#ffb3ba]" : "bg-[#f2b632]/25 text-[#ffe08a]"
+            }`}
+          >
+            {fish.stock === "out_of_stock" ? t.fish.outOfStock : t.fish.lowStock}
+          </span>
+        ) : null}
+      </div>
+
+      <div className="flex flex-1 flex-col gap-1 p-5">
+        <h3 className="font-display text-lg font-semibold text-silver">
+          {/* the link covers the whole card; the Enquire button sits above it */}
+          <Link
+            href={`/products/${fish.slug}`}
+            className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-magenta-light"
+          >
+            {fish.name.en}
+          </Link>
+        </h3>
+        <p lang="ml" className="font-ml text-sm text-mist">
+          {fish.name.ml}
+        </p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+          {fish.price ? (
+            <span className="leading-tight">
+              <span className="block font-display text-lg font-bold text-silver">
+                ₹{new Intl.NumberFormat("en-IN").format(fish.price.amount)}
+              </span>
+              {fish.price.unit ? <span className="block text-xs text-mist">{fish.price.unit}</span> : null}
+            </span>
+          ) : (
+            <span className="text-xs text-mist">{t.fish.price}</span>
+          )}
+          <Button
+            href={enquiryLink(fish.name.en)}
+            size="sm"
+            className="z-10"
+            aria-label={`${t.fish.enquire}: ${fish.name.en}`}
+          >
+            <WhatsAppIcon width={16} height={16} />
+            {t.fish.enquire}
+          </Button>
+        </div>
+      </div>
+    </article>
+  );
+}

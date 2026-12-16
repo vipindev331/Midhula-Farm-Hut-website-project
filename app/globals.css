@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* Brand tokens, sampled from the MFH logo badge */
+@theme inline {
+  --color-pond: #0a0a0f;
+  --color-surface: #16161d;
+  --color-surface-2: #1e1e27;
+  --color-line: #2a2a35;
+  --color-silver: #d9d9e0;
+  --color-mist: #a3a3b0;
+  --color-magenta: #a0106e;
+  --color-magenta-light: #d6338f;
+  --color-magenta-soft: #ee7bbb; /* magenta for small text on dark, AA contrast */
+  --color-leaf: #3daa4f;
+  --color-water: #2f6fd6;
+  --color-water-soft: #7aa7f0;
+
+  /* Malayalam uses the font the device already has: Noto Sans Malayalam on
+     Android, Malayalam Sangam MN on iPhone and Mac, Nirmala UI on Windows.
+     No download, which keeps the page fast on 4G. */
+  --ml-stack: "Noto Sans Malayalam", "Noto Sans Malayalam UI", "Malayalam Sangam MN", "Nirmala UI", "Kartika";
+  --font-display: var(--font-outfit), var(--ml-stack), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--ml-stack), ui-sans-serif, system-ui, sans-serif;
+  --font-ml: var(--ml-stack), ui-sans-serif, sans-serif;
+}
+
+@layer base {
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-pond);
+}
+
+body {
+  background: var(--color-pond);
+  color: var(--color-silver);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-magenta);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-magenta-light);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+}
+
+@layer components {
+/* Silver, engraved heading text like the badge lettering */
+.text-metal {
+  background: linear-gradient(180deg, #ffffff 0%, #d9d9e0 45%, #8e8e9c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Buttons: magenta glow on hover, ripple on tap */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.2s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: linear-gradient(180deg, #b5157e 0%, var(--color-magenta) 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 6px 24px -8px rgb(214 51 143 / 0.6);
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, var(--color-magenta-light) 0%, #b5157e 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 0 0 1px rgb(214 51 143 / 0.5),
+    0 8px 36px -4px rgb(214 51 143 / 0.75);
+}
+.btn-outline {
+  border: 1px solid rgb(217 217 224 / 0.35);
+  color: var(--color-silver);
+  background: rgb(10 10 15 / 0.6);
+}
+.btn-outline:hover {
+  border-color: var(--color-magenta-light);
+  box-shadow: 0 0 28px -6px rgb(214 51 143 / 0.7);
+}
+.ripple {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  background: rgb(255 255 255 / 0.35);
+  transform: scale(0);
+  animation: ripple 0.6s ease-out forwards;
+  z-index: -1;
+}
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Card surface with a metallic hairline */
+.card {
+  background: linear-gradient(180deg, rgb(30 30 39 / 0.9), rgb(22 22 29 / 0.9));
+  border: 1px solid var(--color-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+/* Fish illustrations: gentle tail wag */
+.fish-tail {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: wag 1.6s ease-in-out infinite;
+}
+.fish-swim {
+  animation: bob 5s ease-in-out infinite;
+}
+@keyframes wag {
+  0%,
+  100% {
+    transform: skewY(-4deg) scaleX(0.96);
+  }
+  50% {
+    transform: skewY(4deg) scaleX(1.02);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate(4px, -5px) rotate(1.5deg);
+  }
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.pond-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 4s ease-out infinite;
+}
+
+}
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Malayalam: letter-spacing breaks conjunct letters, and there is no case */
+html[lang="ml"] [class*="tracking-"]:not(:lang(en)) {
+  letter-spacing: 0;
+  text-transform: none;
+}
