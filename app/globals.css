@@ -176,6 +176,91 @@ body {
 
 }
 
+/* Garden pond (see components/PondScene.tsx) */
+.orbit {
+  transform-box: view-box;
+  transform-origin: 200px 215px;
+  animation: orbit 40s linear infinite;
+}
+.orbit-rev {
+  animation-direction: reverse;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 4.5s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: skewX(-7deg);
+  }
+  to {
+    transform: skewX(7deg);
+  }
+}
+.pad-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pad-bob 7s ease-in-out infinite alternate;
+}
+@keyframes pad-bob {
+  from {
+    transform: rotate(-4deg) translateY(-1px);
+  }
+  to {
+    transform: rotate(4deg) translateY(1px);
+  }
+}
+.fin-up,
+.fin-down {
+  transform-box: fill-box;
+  animation: paddle 1.4s ease-in-out infinite alternate;
+}
+.fin-up {
+  transform-origin: 100% 100%;
+}
+.fin-down {
+  transform-origin: 100% 0%;
+  animation-direction: alternate-reverse;
+}
+@keyframes paddle {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+.bubble {
+  animation: bubble 6s ease-in infinite;
+}
+@keyframes bubble {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+}
+.drift {
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: translate(-30px, -24px);
+  }
+}
+
 /* Scroll reveal (see components/Reveal.tsx) */
 .reveal {
   opacity: 0;

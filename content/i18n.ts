@@ -3,7 +3,7 @@ export type Lang = "en" | "ml";
 
 const en = {
   skip: "Skip to content",
-  nav: { home: "Home", fish: "Products", farm: "Our Farm", videos: "Videos", contact: "Contact" },
+  nav: { home: "Home", fish: "Shop", farm: "Our Farm", videos: "Videos", contact: "Contact" },
   menu: "Menu",
   close: "Close menu",
   cart: {
@@ -27,16 +27,16 @@ const en = {
     less: "One less",
     more: "One more",
   },
-  order: "Order on WhatsApp",
+  order: "Order via WhatsApp",
   langLabel: "Language",
 
   hero: {
-    eyebrow: "Farm-bred guppies · Thrissur, Kerala",
-    tagline: "Find your need and feel the reality",
-    taglineAlt: "നിങ്ങളുടെ ആവശ്യം കണ്ടെത്തൂ, യാഥാർത്ഥ്യം അനുഭവിക്കൂ",
+    eyebrow: "Farm-Raised Fish · Thrissur, Kerala",
+    tagline: "Discover the beauty of aquarium life",
+    taglineAlt: "അക്വേറിയം ജീവിതത്തിന്റെ സൗന്ദര്യം കണ്ടെത്തൂ",
     body: "Ornamental and edible fish from our family ponds, at prices that make sense. Packed with care and shipped safely across India.",
-    seeFish: "See our products",
-    hint: "Tap the pond",
+    seeFish: "Explore Our Shop",
+    hint: "Explore the Pond",
   },
 
   trust: [
@@ -128,7 +128,7 @@ export type Dictionary = typeof en;
 
 const ml: Dictionary = {
   skip: "ഉള്ളടക്കത്തിലേക്ക് പോകൂ",
-  nav: { home: "ഹോം", fish: "ഉൽപ്പന്നങ്ങൾ", farm: "ഞങ്ങളുടെ ഫാം", videos: "വീഡിയോകൾ", contact: "ബന്ധപ്പെടുക" },
+  nav: { home: "ഹോം", fish: "ഷോപ്പ്", farm: "ഞങ്ങളുടെ ഫാം", videos: "വീഡിയോകൾ", contact: "ബന്ധപ്പെടുക" },
   menu: "മെനു",
   close: "മെനു അടയ്ക്കുക",
   cart: {
@@ -152,16 +152,16 @@ const ml: Dictionary = {
     less: "ഒന്ന് കുറയ്ക്കൂ",
     more: "ഒന്ന് കൂട്ടൂ",
   },
-  order: "വാട്സ്ആപ്പിൽ ഓർഡർ ചെയ്യൂ",
+  order: "വാട്സ്ആപ്പ് വഴി ഓർഡർ ചെയ്യൂ",
   langLabel: "ഭാഷ",
 
   hero: {
-    eyebrow: "ഫാമിൽ വളർത്തിയ ഗപ്പികൾ · തൃശൂർ, കേരളം",
-    tagline: "Find your need and feel the reality",
-    taglineAlt: "നിങ്ങളുടെ ആവശ്യം കണ്ടെത്തൂ, യാഥാർത്ഥ്യം അനുഭവിക്കൂ",
+    eyebrow: "ഫാമിൽ വളർത്തിയ മത്സ്യങ്ങൾ · തൃശൂർ, കേരളം",
+    tagline: "Discover the beauty of aquarium life",
+    taglineAlt: "അക്വേറിയം ജീവിതത്തിന്റെ സൗന്ദര്യം കണ്ടെത്തൂ",
     body: "ഞങ്ങളുടെ കുടുംബ കുളങ്ങളിൽ നിന്നുള്ള അലങ്കാര മത്സ്യങ്ങളും ഭക്ഷ്യ മത്സ്യങ്ങളും, ന്യായമായ വിലയിൽ. ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് ഇന്ത്യയിലെവിടെയും സുരക്ഷിതമായി എത്തിക്കുന്നു.",
-    seeFish: "ഞങ്ങളുടെ ഉൽപ്പന്നങ്ങൾ കാണൂ",
-    hint: "കുളത്തിൽ തൊട്ടുനോക്കൂ",
+    seeFish: "ഞങ്ങളുടെ ഷോപ്പ് കാണൂ",
+    hint: "കുളം കണ്ടറിയൂ",
   },
 
   trust: [

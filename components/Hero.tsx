@@ -39,12 +39,10 @@ export function Hero() {
             {t.hero.eyebrow}
           </p>
           <h1 lang="en" className="font-display text-[2.3rem] leading-[1.04] min-[400px]:text-[2.6rem] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            <span className="text-metal">Find your need</span>{" "}
-            <span className="whitespace-nowrap">
-              <span className="text-metal">and feel the </span>
-              <span className="bg-gradient-to-r from-magenta-light via-[#e86bb3] to-water-soft bg-clip-text text-transparent">
-                reality
-              </span>
+            <span className="text-metal">Discover the beauty</span>{" "}
+            <span className="text-metal">of </span>
+            <span className="whitespace-nowrap bg-gradient-to-r from-magenta-light via-[#e86bb3] to-water-soft bg-clip-text text-transparent">
+              aquarium life
             </span>
           </h1>
           <p lang="ml" className="mt-4 font-ml text-lg font-semibold text-silver/85 sm:text-xl">

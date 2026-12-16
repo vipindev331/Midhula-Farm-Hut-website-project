@@ -72,7 +72,7 @@ grant insert, update, delete on instagram_posts, videos, social_links to authent
 
 insert into site_settings (key, value) values
   ('name', 'Midhula Farm Hut'),
-  ('tagline', 'Find your need and feel the reality'),
+  ('tagline', 'Discover the beauty of aquarium life'),
   ('description', 'Farm-bred guppies, swordtails and fish food from a family fish farm in Thrissur, Kerala. Affordable prices, safe courier across India. Order on WhatsApp.'),
   ('whatsapp_number', ''),
   ('whatsapp_link', 'https://wa.me/message/PVOGZKLF7AGGK1'),
