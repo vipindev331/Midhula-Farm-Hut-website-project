@@ -15,7 +15,8 @@ import {
  */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  if (pathname === "/admin/login") return NextResponse.next();
+  // pages used without being signed in
+  if (["/admin/login", "/admin/forgot-password", "/admin/reset-password"].includes(pathname)) return NextResponse.next();
 
   const access = request.cookies.get(ACCESS_COOKIE)?.value;
   if (!tokenExpired(access)) return NextResponse.next();

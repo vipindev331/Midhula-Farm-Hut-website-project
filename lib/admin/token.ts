@@ -56,3 +56,29 @@ export async function signOutToken(accessToken: string) {
     cache: "no-store",
   }).catch(() => undefined);
 }
+
+/** Sets a new password for the user of a (recovery) access token. */
+export async function updatePassword(accessToken: string, password: string): Promise<{ error?: string }> {
+  const res = await fetch(`${url}/auth/v1/user`, {
+    method: "PUT",
+    headers: { apikey: key, Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+    cache: "no-store",
+  });
+  if (res.ok) return {};
+  const data = await res.json().catch(() => ({}));
+  return { error: data.msg || data.message || data.error_description || `Could not change the password (${res.status})` };
+}
+
+/** Emails a password reset link that opens `redirectTo`. */
+export async function sendRecoveryEmail(email: string, redirectTo: string): Promise<{ error?: string }> {
+  const res = await fetch(`${url}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`, {
+    method: "POST",
+    headers: { apikey: key, "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+    cache: "no-store",
+  });
+  if (res.ok) return {};
+  const data = await res.json().catch(() => ({}));
+  return { error: data.msg || data.message || `Could not send the email (${res.status})` };
+}

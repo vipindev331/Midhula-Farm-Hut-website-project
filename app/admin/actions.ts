@@ -16,7 +16,8 @@ import {
   type ProductImage,
   type StockStatus,
 } from "@/lib/admin/db";
-import { ACCESS_COOKIE, signInWithPassword, signOutToken } from "@/lib/admin/token";
+import { ACCESS_COOKIE, sendRecoveryEmail, signInWithPassword, signOutToken, updatePassword } from "@/lib/admin/token";
+import { siteUrl } from "@/lib/site-url";
 
 export type FormState = { error?: string; ok?: string; email?: string; id?: string } | undefined;
 
@@ -69,6 +70,39 @@ export async function logout() {
   if (token) await signOutToken(token);
   await clearSessionCookies();
   redirect("/admin/login");
+}
+
+// ---------------------------------------------------------------------------
+// Forgotten password
+// ---------------------------------------------------------------------------
+
+/** Emails a reset link that opens /admin/reset-password. */
+export async function forgotPassword(_: FormState, form: FormData): Promise<FormState> {
+  const email = text(form, "email");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter your email address.", email };
+  const sent = await sendRecoveryEmail(email, `${siteUrl}/admin/reset-password`);
+  if (sent.error && /rate|seconds|too many/i.test(sent.error)) {
+    return { error: "Too many emails were sent. Wait a minute and try again.", email };
+  }
+  // same answer whether or not the account exists
+  return { ok: "If this email has an account, a reset link is on its way. Check your inbox and spam folder.", email };
+}
+
+/** Sets the new password using the access token from the reset link. */
+export async function resetPassword(_: FormState, form: FormData): Promise<FormState> {
+  const token = String(form.get("access_token") ?? "");
+  const password = String(form.get("password") ?? "");
+  if (!token) return { error: "This reset link is not valid. Ask for a new one." };
+  if (password.length < 8) return { error: "Use at least 8 characters." };
+  if (password !== form.get("confirm")) return { error: "The two passwords do not match." };
+
+  const result = await updatePassword(token, password);
+  if (result.error) {
+    if (/expired|invalid|jwt/i.test(result.error)) return { error: "This reset link has expired. Ask for a new one." };
+    if (/different from the old/i.test(result.error)) return { error: "Choose a password different from the old one." };
+    return { error: result.error };
+  }
+  redirect("/admin/login?reset=1");
 }
 
 // ---------------------------------------------------------------------------

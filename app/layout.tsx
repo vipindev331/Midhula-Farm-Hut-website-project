@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
+import { AuthLinkRedirect } from "@/components/AuthLinkRedirect";
 import { SiteProvider } from "@/components/SiteProvider";
 import { getSiteContent } from "@/lib/site-content";
 import { siteUrl } from "@/lib/site-url";
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <style>{".reveal{opacity:1;transform:none}"}</style>
         </noscript>
         <SiteProvider value={content} siteUrl={siteUrl}>{children}</SiteProvider>
+        <AuthLinkRedirect />
       </body>
     </html>
   );
