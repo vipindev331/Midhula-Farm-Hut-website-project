@@ -7,7 +7,8 @@ import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { socialPlatforms, type SocialPlatform } from "@/content/site";
 import { requireAdmin } from "@/lib/admin/auth";
-import { db, DbError, slugify, storageRemove, storageUpload, uuid } from "@/lib/admin/db";
+import { count, db, DbError, slugify, storageRemove, storageUpload, uuid } from "@/lib/admin/db";
+import { MAX_INSTAGRAM_POSTS, MAX_VIDEOS } from "@/lib/admin/limits";
 
 /** Refresh every page of the website after a change. */
 function publish() {
@@ -92,6 +93,13 @@ async function move(token: string, table: string, id: string, direction: "up" | 
   );
 }
 
+/** Refuses to add a row once a table holds its maximum. */
+async function checkLimit(token: string, table: string, max: number, what: string) {
+  if ((await count(token, table)) >= max) {
+    throw new Invalid(`You can have at most ${max} ${what}. Delete one before adding another.`);
+  }
+}
+
 async function nextOrder(token: string, table: string) {
   const [last] = await db<{ sort_order: number }[]>(token, `${table}?select=sort_order&order=sort_order.desc&limit=1`);
   return last ? last.sort_order + 1 : 0;
@@ -168,6 +176,7 @@ export async function saveInstagramPost(form: FormData) {
       alt_text: text(form, "alt_text"),
       tone: TONE.test(text(form, "tone")) ? text(form, "tone") : "#a0106e",
     };
+    if (!id) await checkLimit(token, "instagram_posts", MAX_INSTAGRAM_POSTS, "Instagram posts");
     const old = id
       ? (await db<{ image_path: string | null }[]>(token, `instagram_posts?select=image_path&id=eq.${uuid(id)}`))[0]
       : undefined;
@@ -233,6 +242,7 @@ export async function saveVideo(form: FormData) {
     const title_en = text(form, "title_en");
     if (!title_en) throw new Invalid("Enter the English title.");
     const row = { youtube_id: videoId(text(form, "video")), title_en, title_ml: text(form, "title_ml") || null };
+    if (!id) await checkLimit(token, "videos", MAX_VIDEOS, "videos");
     if (id) await db(token, `videos?id=eq.${uuid(id)}`, { method: "PATCH", body: row });
     else await db(token, "videos", { method: "POST", body: { ...row, sort_order: await nextOrder(token, "videos") } });
   });

@@ -8,6 +8,14 @@ export const input =
 export const smallButton = "rounded-xl border border-line px-4 py-2 text-sm hover:border-magenta-light";
 export const deleteButton = "rounded-xl border border-[#ff4d5e]/40 px-3 py-2 text-sm text-[#ff9aa4] hover:bg-[#ff4d5e]/10";
 
+// List rows. Phones: ↑ ↓, photo and Delete on top, the fields full width below.
+// Wide screens (1024px+): everything on one line.
+export const row = "card grid grid-cols-[auto_1fr_auto] items-start gap-3 rounded-2xl p-4 lg:flex lg:items-end lg:gap-4";
+export const rowTop = "card grid grid-cols-[auto_1fr_auto] items-start gap-3 rounded-2xl p-4 lg:flex lg:gap-4";
+export const rowFields = "col-span-3 grid min-w-0 gap-3 lg:flex-1";
+export const rowDelete = "col-start-3 row-start-1 flex items-center gap-3 justify-self-end";
+export const rowThumb = "col-start-2 row-start-1";
+
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
     <>
@@ -46,7 +54,7 @@ export function MoveButtons({
 }) {
   const cls = "grid h-8 w-8 place-items-center rounded-lg border border-line text-mist hover:text-silver disabled:opacity-30";
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex gap-1 lg:flex-col">
       <form action={up}>
         <button type="submit" disabled={first} aria-label={`Move ${name} up`} className={cls}>
           ↑

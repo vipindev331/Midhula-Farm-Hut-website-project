@@ -12,11 +12,11 @@ export default async function EditProductPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ created?: string; error?: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   const { token } = await requireAdmin();
   const { id } = await params;
-  const { created, error } = await searchParams;
+  const { error } = await searchParams;
   let productId: string;
   try {
     productId = uuid(id);
@@ -37,9 +37,6 @@ export default async function EditProductPage({
         ← Products
       </Link>
       <h1 className="mt-2 font-display text-3xl font-bold">{product.name_en}</h1>
-      {created ? (
-        <p className="mt-4 rounded-xl bg-leaf/12 px-4 py-2.5 text-sm text-[#8fe39b]">Product added. Now add its photos below.</p>
-      ) : null}
       {error ? <p className="mt-4 rounded-xl bg-[#ff4d5e]/12 px-4 py-2.5 text-sm text-[#ff9aa4]">{error}</p> : null}
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_380px]">
@@ -48,7 +45,9 @@ export default async function EditProductPage({
           <h2 id="photos" className="font-display text-xl font-semibold">
             Photos
           </h2>
-          <p className="mt-1 text-sm text-mist">The first photo is shown on the homepage. Drag to reorder.</p>
+          <p className="mt-1 text-sm text-mist">
+            The first photo is shown on the homepage. Drag to reorder. Photos save as soon as you add them.
+          </p>
           <ImageManager
             productId={product.id}
             images={images.map((i) => ({ id: i.id, url: publicImageUrl(i.storage_path) }))}

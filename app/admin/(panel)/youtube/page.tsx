@@ -8,12 +8,17 @@ import {
   MoveButtons,
   PageHeader,
   Problem,
+  row,
+  rowDelete,
+  rowFields,
+  rowThumb,
   SectionTitle,
   smallButton,
 } from "@/components/admin/parts";
 import { ConfirmButton } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin/auth";
 import { db } from "@/lib/admin/db";
+import { MAX_VIDEOS } from "@/lib/admin/limits";
 import { siteFromSettings } from "@/lib/site-content";
 
 type VideoRow = { id: string; youtube_id: string | null; title_en: string; title_ml: string | null };
@@ -49,11 +54,24 @@ export default async function YouTubeAdminPage({ searchParams }: { searchParams:
         </button>
       </form>
 
-      <SectionTitle>Videos</SectionTitle>
+      <SectionTitle>
+        Videos{" "}
+        {"data" in videos ? (
+          <span className="text-base font-normal text-mist">
+            ({videos.data.length} of {MAX_VIDEOS})
+          </span>
+        ) : null}
+      </SectionTitle>
       {"problem" in videos ? (
         <Problem text={videos.problem} />
       ) : (
         <>
+          {videos.data.length >= MAX_VIDEOS ? (
+            <p className="card mt-3 rounded-2xl p-4 text-sm text-mist">
+              You have the maximum of {MAX_VIDEOS} videos. To add a new one, delete one below, or edit a video to
+              change its link and title.
+            </p>
+          ) : (
           <form action={saveVideo} className="card mt-3 grid gap-3 rounded-2xl p-4 lg:grid-cols-[2fr_2fr_2fr_auto] lg:items-end">
             <label className="text-sm">
               <span className="mb-1 block text-mist">Video link</span>
@@ -71,13 +89,14 @@ export default async function YouTubeAdminPage({ searchParams }: { searchParams:
               Add video
             </button>
           </form>
+          )}
 
           {videos.data.length === 0 ? (
             <p className="card mt-6 rounded-2xl p-8 text-center text-mist">No videos yet. The section shows only the channel button.</p>
           ) : (
             <ul className="mt-6 space-y-3">
               {videos.data.map((v, i) => (
-                <li key={v.id} className="card flex flex-wrap items-start gap-4 rounded-2xl p-4">
+                <li key={v.id} className={row}>
                   <MoveButtons
                     up={moveVideo.bind(null, v.id, "up")}
                     down={moveVideo.bind(null, v.id, "down")}
@@ -85,7 +104,7 @@ export default async function YouTubeAdminPage({ searchParams }: { searchParams:
                     last={i === videos.data.length - 1}
                     name={v.title_en}
                   />
-                  <div className="relative aspect-video w-36 shrink-0 overflow-hidden rounded-xl border border-line bg-surface">
+                  <div className={`${rowThumb} relative aspect-video w-36 shrink-0 overflow-hidden rounded-xl border border-line bg-surface`}>
                     {v.youtube_id ? (
                       <Image src={`https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`} alt="" fill sizes="144px" className="object-cover" />
                     ) : (
@@ -94,7 +113,7 @@ export default async function YouTubeAdminPage({ searchParams }: { searchParams:
                       </span>
                     )}
                   </div>
-                  <form action={saveVideo} className="grid min-w-0 flex-1 gap-3 md:grid-cols-[2fr_2fr_2fr_auto] md:items-end">
+                  <form action={saveVideo} className={`${rowFields} md:grid-cols-[2fr_2fr_2fr_auto] md:items-end`}>
                     <input type="hidden" name="id" value={v.id} />
                     <label className="text-sm">
                       <span className="mb-1 block text-mist">Video link</span>
@@ -117,7 +136,7 @@ export default async function YouTubeAdminPage({ searchParams }: { searchParams:
                       Save
                     </button>
                   </form>
-                  <form action={deleteVideo.bind(null, v.id)}>
+                  <form action={deleteVideo.bind(null, v.id)} className={rowDelete}>
                     <ConfirmButton message={`Delete the video "${v.title_en}" from the website?`} className={deleteButton}>
                       Delete
                     </ConfirmButton>

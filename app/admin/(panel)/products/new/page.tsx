@@ -12,7 +12,7 @@ export default async function NewProductPage() {
         ← Products
       </Link>
       <h1 className="mt-2 font-display text-3xl font-bold">Add a product</h1>
-      <p className="mt-1 text-mist">Save the details first; then you can add photos.</p>
+      <p className="mt-1 text-mist">Fill in the details, choose photos, then save. You go back to the product list when it is done.</p>
       <div className="mt-8">
         <ProductForm categories={categories} />
       </div>

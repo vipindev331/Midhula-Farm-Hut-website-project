@@ -18,7 +18,7 @@ import {
 } from "@/lib/admin/db";
 import { ACCESS_COOKIE, signInWithPassword, signOutToken } from "@/lib/admin/token";
 
-export type FormState = { error?: string; ok?: string; email?: string } | undefined;
+export type FormState = { error?: string; ok?: string; email?: string; id?: string } | undefined;
 
 /** Refresh every page of the website (and the admin pages) after a change. */
 function publish() {
@@ -126,8 +126,8 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
   }
 
   publish();
-  if (newId) redirect(`/admin/products/${newId}?created=1`);
-  return { ok: "Saved. The homepage is updated." };
+  // the form uploads any new photos with this id, then opens the product list
+  return { ok: "Saved.", id: newId ?? id };
 }
 
 export async function deleteProduct(id: string) {

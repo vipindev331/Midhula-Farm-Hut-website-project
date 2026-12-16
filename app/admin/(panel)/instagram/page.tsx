@@ -13,6 +13,10 @@ import {
   MoveButtons,
   PageHeader,
   Problem,
+  rowDelete,
+  rowFields,
+  rowThumb,
+  rowTop,
   SectionTitle,
   smallButton,
 } from "@/components/admin/parts";
@@ -20,6 +24,7 @@ import { PhotoInput } from "@/components/admin/PhotoInput";
 import { ConfirmButton } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin/auth";
 import { db, publicImageUrl } from "@/lib/admin/db";
+import { MAX_INSTAGRAM_POSTS } from "@/lib/admin/limits";
 import { siteFromSettings } from "@/lib/site-content";
 
 type Post = { id: string; url: string; image_path: string | null; alt_text: string; tone: string };
@@ -55,11 +60,24 @@ export default async function InstagramAdminPage({ searchParams }: { searchParam
         </button>
       </form>
 
-      <SectionTitle>Posts</SectionTitle>
+      <SectionTitle>
+        Posts{" "}
+        {"data" in posts ? (
+          <span className="text-base font-normal text-mist">
+            ({posts.data.length} of {MAX_INSTAGRAM_POSTS})
+          </span>
+        ) : null}
+      </SectionTitle>
       {"problem" in posts ? (
         <Problem text={posts.problem} />
       ) : (
         <>
+          {posts.data.length >= MAX_INSTAGRAM_POSTS ? (
+            <p className="card mt-3 rounded-2xl p-4 text-sm text-mist">
+              You have the maximum of {MAX_INSTAGRAM_POSTS} posts. To add a new one, delete one below, or edit a post to
+              change its link and photo.
+            </p>
+          ) : (
           <form action={saveInstagramPost} className="card mt-3 grid gap-3 rounded-2xl p-4 lg:grid-cols-[2fr_2fr_auto_2fr_auto] lg:items-end">
             <label className="text-sm">
               <span className="mb-1 block text-mist">Post link *</span>
@@ -81,13 +99,14 @@ export default async function InstagramAdminPage({ searchParams }: { searchParam
               Add post
             </button>
           </form>
+          )}
 
           {posts.data.length === 0 ? (
             <p className="card mt-6 rounded-2xl p-8 text-center text-mist">No posts yet. The Instagram section is hidden until you add one.</p>
           ) : (
             <ul className="mt-6 space-y-3">
               {posts.data.map((p, i) => (
-                <li key={p.id} className="card flex flex-wrap items-start gap-4 rounded-2xl p-4">
+                <li key={p.id} className={rowTop}>
                   <MoveButtons
                     up={moveInstagramPost.bind(null, p.id, "up")}
                     down={moveInstagramPost.bind(null, p.id, "down")}
@@ -96,7 +115,7 @@ export default async function InstagramAdminPage({ searchParams }: { searchParam
                     name={p.alt_text || `post ${i + 1}`}
                   />
                   <div
-                    className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-line"
+                    className={`${rowThumb} relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-line`}
                     style={{ background: p.tone }}
                   >
                     {p.image_path ? (
@@ -105,7 +124,7 @@ export default async function InstagramAdminPage({ searchParams }: { searchParam
                       <span className="absolute inset-0 grid place-items-center text-center text-[0.65rem] text-white/80">No photo</span>
                     )}
                   </div>
-                  <form action={saveInstagramPost} className="grid min-w-0 flex-1 gap-3 md:grid-cols-2">
+                  <form action={saveInstagramPost} className={`${rowFields} md:grid-cols-2`}>
                     <input type="hidden" name="id" value={p.id} />
                     <label className="text-sm">
                       <span className="mb-1 block text-mist">Post link</span>
@@ -134,7 +153,7 @@ export default async function InstagramAdminPage({ searchParams }: { searchParam
                       </button>
                     </div>
                   </form>
-                  <form action={deleteInstagramPost.bind(null, p.id)}>
+                  <form action={deleteInstagramPost.bind(null, p.id)} className={rowDelete}>
                     <ConfirmButton message="Delete this Instagram post from the website?" className={deleteButton}>
                       Delete
                     </ConfirmButton>

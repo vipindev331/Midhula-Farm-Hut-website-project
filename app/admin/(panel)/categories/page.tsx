@@ -1,4 +1,5 @@
 import { deleteCategory, moveCategory, saveCategory } from "@/app/admin/actions";
+import { row, rowDelete, rowFields } from "@/components/admin/parts";
 import { ConfirmButton } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin/auth";
 import { db, type Category } from "@/lib/admin/db";
@@ -44,8 +45,8 @@ export default async function CategoriesPage({ searchParams }: { searchParams: P
       ) : (
         <ul className="mt-6 space-y-3">
           {categories.map((c, i) => (
-            <li key={c.id} className="card flex flex-wrap items-end gap-3 rounded-2xl p-4">
-              <div className="flex flex-col gap-1">
+            <li key={c.id} className={row}>
+              <div className="flex gap-1 lg:flex-col">
                 <form action={moveCategory.bind(null, c.id, "up")}>
                   <button type="submit" disabled={i === 0} aria-label={`Move ${c.name_en} up`} className="grid h-8 w-8 place-items-center rounded-lg border border-line text-mist hover:text-silver disabled:opacity-30">
                     ↑
@@ -57,7 +58,7 @@ export default async function CategoriesPage({ searchParams }: { searchParams: P
                   </button>
                 </form>
               </div>
-              <form action={saveCategory} className="grid min-w-0 flex-1 gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
+              <form action={saveCategory} className={`${rowFields} sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end`}>
                 <input type="hidden" name="id" value={c.id} />
                 <label className="text-sm">
                   <span className="mb-1 block text-mist">English</span>
@@ -75,7 +76,7 @@ export default async function CategoriesPage({ searchParams }: { searchParams: P
                   Save
                 </button>
               </form>
-              <div className="flex items-center gap-3">
+              <div className={rowDelete}>
                 <span className="text-xs text-mist">{c.products[0]?.count ?? 0} products</span>
                 <form action={deleteCategory.bind(null, c.id)}>
                   <ConfirmButton

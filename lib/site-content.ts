@@ -2,6 +2,7 @@ import { cache } from "react";
 import type { InstagramPost } from "@/content/instagram";
 import { emptySite, socialPlatforms, type Site, type SocialLink, type SocialPlatform } from "@/content/site";
 import type { Video } from "@/content/videos";
+import { MAX_INSTAGRAM_POSTS, MAX_VIDEOS } from "./admin/limits";
 import { productImageUrl, selectRows, supabaseConfigured } from "./supabase";
 
 export type SiteContent = {
@@ -67,7 +68,7 @@ export const getSiteContent = cache(async (): Promise<SiteContent> => {
         (
           await selectRows<{ url: string; image_path: string | null; alt_text: string; tone: string }>(
             "instagram_posts",
-            "select=url,image_path,alt_text,tone&order=sort_order.asc,created_at.asc",
+            `select=url,image_path,alt_text,tone&order=sort_order.asc,created_at.asc&limit=${MAX_INSTAGRAM_POSTS}`,
           )
         ).map((p) => ({
           href: p.url,
@@ -83,7 +84,7 @@ export const getSiteContent = cache(async (): Promise<SiteContent> => {
         (
           await selectRows<{ youtube_id: string | null; title_en: string; title_ml: string | null }>(
             "videos",
-            "select=youtube_id,title_en,title_ml&order=sort_order.asc,created_at.asc",
+            `select=youtube_id,title_en,title_ml&order=sort_order.asc,created_at.asc&limit=${MAX_VIDEOS}`,
           )
         ).map((v) => ({ id: v.youtube_id ?? "", title: { en: v.title_en, ml: v.title_ml || v.title_en } })),
       [],

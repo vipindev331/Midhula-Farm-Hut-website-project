@@ -23,10 +23,11 @@ const filters: Record<string, { label: string; query: string }> = {
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; filter?: string; deleted?: string }>;
+  searchParams: Promise<{ q?: string; filter?: string; deleted?: string; saved?: string; photoErrors?: string }>;
 }) {
   const { token } = await requireAdmin();
-  const { q = "", filter = "", deleted } = await searchParams;
+  const { q = "", filter = "", deleted, saved, photoErrors } = await searchParams;
+  const failed = Number(photoErrors) || 0;
 
   const params = [
     "select=*,categories(name_en),product_images(storage_path,sort_order)",
@@ -49,7 +50,17 @@ export default async function ProductsPage({
         </Link>
       </div>
 
-      {deleted ? <p className="mt-6 rounded-xl bg-leaf/12 px-4 py-2.5 text-sm text-[#8fe39b]">Product deleted.</p> : null}
+      {deleted ? <p role="status" className="mt-6 rounded-xl bg-leaf/12 px-4 py-2.5 text-sm text-[#8fe39b]">Product deleted.</p> : null}
+      {saved ? (
+        <p role="status" className="mt-6 rounded-xl bg-leaf/12 px-4 py-2.5 text-sm text-[#8fe39b]">
+          {saved === "added" ? "Product added." : "Changes saved."} The website is updated.
+        </p>
+      ) : null}
+      {failed ? (
+        <p role="alert" className="mt-3 rounded-xl bg-[#ff4d5e]/12 px-4 py-2.5 text-sm text-[#ff9aa4]">
+          {failed === 1 ? "1 photo" : `${failed} photos`} could not be uploaded. Open the product to add {failed === 1 ? "it" : "them"} again.
+        </p>
+      ) : null}
 
       <form className="mt-6 flex flex-wrap gap-3" role="search">
         <input

@@ -7,6 +7,9 @@ import {
   MoveButtons,
   PageHeader,
   Problem,
+  row,
+  rowDelete,
+  rowFields,
   smallButton,
 } from "@/components/admin/parts";
 import { ConfirmButton } from "@/components/admin/ui";
@@ -71,7 +74,7 @@ export default async function FollowUsPage({ searchParams }: { searchParams: Pro
           ) : (
             <ul className="mt-6 space-y-3">
               {links.data.map((l, i) => (
-                <li key={l.id} className="card flex flex-wrap items-end gap-3 rounded-2xl p-4">
+                <li key={l.id} className={row}>
                   <MoveButtons
                     up={moveSocialLink.bind(null, l.id, "up")}
                     down={moveSocialLink.bind(null, l.id, "down")}
@@ -79,7 +82,7 @@ export default async function FollowUsPage({ searchParams }: { searchParams: Pro
                     last={i === links.data.length - 1}
                     name={l.label || l.platform}
                   />
-                  <form action={saveSocialLink} className="grid min-w-0 flex-1 gap-3 sm:grid-cols-[1fr_2fr_1fr_auto] sm:items-end">
+                  <form action={saveSocialLink} className={`${rowFields} sm:grid-cols-[1fr_2fr_1fr_auto] sm:items-end`}>
                     <input type="hidden" name="id" value={l.id} />
                     <label className="text-sm">
                       <span className="mb-1 block text-mist">Platform</span>
@@ -102,7 +105,7 @@ export default async function FollowUsPage({ searchParams }: { searchParams: Pro
                       Save
                     </button>
                   </form>
-                  <form action={deleteSocialLink.bind(null, l.id)}>
+                  <form action={deleteSocialLink.bind(null, l.id)} className={rowDelete}>
                     <ConfirmButton message="Delete this link from Follow us?" className={deleteButton}>
                       Delete
                     </ConfirmButton>
