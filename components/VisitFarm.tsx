@@ -9,6 +9,8 @@ import { Reveal, SectionHeading } from "./Reveal";
 export function VisitFarm() {
   const { t } = useLang();
   const { site, whatsappLink } = useSite();
+  // what the embedded map searches for: the farm's name and address
+  const mapQuery = [site.name, ...site.address.lines].filter(Boolean).join(", ");
   return (
     <section id="contact" className="relative px-4 py-16 sm:px-6 md:py-24">
       <div className="card relative mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] lg:grid-cols-2">
@@ -44,42 +46,18 @@ export function VisitFarm() {
           </Reveal>
         </div>
 
-        {/* stylised map: a link to the farm on Google Maps */}
-        <a
-          href={site.mapUrl || undefined}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${t.visit.map}: ${site.name}`}
-          className="group relative block min-h-72 overflow-hidden border-t border-line lg:border-t-0 lg:border-l"
-          style={{ background: "radial-gradient(80% 80% at 50% 50%, #12182a, #0b0b10)" }}
-        >
-          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
-            <g fill="none" stroke="#7aa7f0" strokeOpacity="0.12">
-              {[40, 80, 120, 160, 200, 240].map((r) => (
-                <ellipse key={r} cx="200" cy="200" rx={r} ry={r * 0.72} transform="rotate(-18 200 200)" />
-              ))}
-            </g>
-            <path d="M-20 300 C80 260 140 330 220 280 S340 180 420 210" stroke="#d9d9e0" strokeOpacity="0.25" strokeWidth="6" fill="none" />
-            <path d="M-20 300 C80 260 140 330 220 280 S340 180 420 210" stroke="#0a0a0f" strokeWidth="2" strokeDasharray="8 8" fill="none" />
-            <path d="M120 -20 C150 80 170 140 200 190" stroke="#d9d9e0" strokeOpacity="0.18" strokeWidth="4" fill="none" />
-            <path d="M260 60 c30 -10 60 10 50 40 c-10 30 -60 30 -70 0 c-6 -20 4 -34 20 -40 Z" fill="#2f6fd6" fillOpacity="0.35" />
-            <path d="M80 120 c24 -8 44 8 38 28 c-6 22 -44 22 -50 2 c-4 -14 2 -24 12 -30 Z" fill="#2f6fd6" fillOpacity="0.25" />
-            <g fill="#3daa4f" fillOpacity="0.4">
-              <circle cx="320" cy="320" r="10" /><circle cx="340" cy="300" r="7" /><circle cx="70" cy="230" r="8" />
-              <circle cx="90" cy="250" r="6" /><circle cx="300" cy="140" r="6" />
-            </g>
-            <g className="pond-ring" style={{ transformOrigin: "200px 200px" }}>
-              <circle cx="200" cy="200" r="30" fill="none" stroke="#d6338f" strokeOpacity="0.6" />
-            </g>
-          </svg>
-          <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full text-magenta-light drop-shadow-[0_0_14px_rgba(214,51,143,0.8)] transition-transform duration-300 group-hover:-translate-y-[110%]">
-            <PinIcon width={48} height={48} strokeWidth={1.6} />
-          </span>
-          <span className="absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-pond/80 px-4 py-2 text-sm whitespace-nowrap text-silver backdrop-blur transition-colors group-hover:border-magenta-light">
-            {t.visit.map}
-            <ArrowIcon width={16} height={16} />
-          </span>
-        </a>
+        {/* the farm on Google Maps (with its own Open in Maps button), darkened to match the site; loads when scrolled near */}
+        <div className="relative min-h-80 overflow-hidden border-t border-line bg-[#11131a] lg:min-h-full lg:border-t-0 lg:border-l">
+          {mapQuery ? (
+            <iframe
+              title={`${t.visit.map}: ${site.name}`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&hl=en&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 h-full w-full border-0 [filter:invert(0.9)_hue-rotate(180deg)_saturate(0.65)_brightness(0.95)_contrast(0.95)]"
+            />
+          ) : null}
+        </div>
       </div>
     </section>
   );

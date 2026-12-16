@@ -80,8 +80,8 @@ export function OurStory() {
         <Reveal className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="card relative aspect-[4/5] overflow-hidden rounded-[2rem] p-6">
             <PondScene />
-          </div>
-          <div className="card absolute -right-2 -bottom-6 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-right-6">
+            {/* location label, centred along the bottom of the card */}
+            <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-line bg-pond/85 px-4 py-3 whitespace-nowrap shadow-lg backdrop-blur">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-pond text-magenta-soft">
               <PinIcon />
             </span>
@@ -89,6 +89,7 @@ export function OurStory() {
               <span className="block font-semibold text-silver">Chembuchira, Mupliyam</span>
               <span className="block text-mist">Thrissur, Kerala</span>
             </span>
+            </div>
           </div>
         </Reveal>
 
