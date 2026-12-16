@@ -90,7 +90,7 @@ export function FishCard({ fish }: { fish: Fish }) {
             <span className="text-xs text-mist">{t.fish.price}</span>
           )}
           <Button
-            href={enquiryLink(fish.name.en)}
+            href={enquiryLink(fish.name.en, fish.slug)}
             size="sm"
             className="z-10"
             aria-label={`${t.fish.enquire}: ${fish.name.en}`}

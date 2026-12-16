@@ -14,7 +14,7 @@ const en = {
     tagline: "Find your need and feel the reality",
     taglineAlt: "നിങ്ങളുടെ ആവശ്യം കണ്ടെത്തൂ, യാഥാർത്ഥ്യം അനുഭവിക്കൂ",
     body: "Ornamental and edible fish from our family ponds, at prices that make sense. Packed with care and shipped safely across India.",
-    seeFish: "See our fish",
+    seeFish: "See our products",
     hint: "Tap the pond",
   },
 
@@ -26,14 +26,14 @@ const en = {
   ],
 
   fish: {
-    kicker: "Featured fish",
+    kicker: "Featured products",
     title: "Fresh from our ponds",
     body: "A few favourites from the farm. Tap Enquire and we reply on WhatsApp with today's stock and price.",
     enquire: "Enquire",
     price: "Message for price",
     viewAll: "View all products",
     allTitle: "All our products",
-    allBody: "Every fish, food and supply we have. Tap one for photos and details.",
+    allBody: "Every item we have. Tap one for photos and details.",
     all: "All",
     search: "Search items",
     none: "No items match your search.",
@@ -46,7 +46,7 @@ const en = {
     noDescription: "Message us on WhatsApp for details, today's stock and delivery to your place.",
     delivery: "Packed with care and sent by safe courier anywhere in India.",
     outOfStock: "Out of stock",
-    empty: "Our fish list is being updated. Message us on WhatsApp for today's stock and prices.",
+    empty: "Our product list is being updated. Message us on WhatsApp for today's stock and prices.",
     categories: { guppy: "Guppy", swordtail: "Swordtail", fry: "Fry", food: "Fish food" },
   },
 
@@ -81,16 +81,16 @@ const en = {
     kicker: "How to order",
     title: "Three easy steps",
     steps: [
-      { title: "Choose your fish", text: "Look through the fish here or on our Instagram." },
-      { title: "Message us on WhatsApp", text: "Tell us the fish and how many. We confirm stock and price." },
+      { title: "Choose your items", text: "Look through the products here or on our Instagram." },
+      { title: "Message us on WhatsApp", text: "Tell us the items and how many. We confirm stock and price." },
       { title: "Receive by safe courier", text: "Packed with care and sent anywhere in India." },
     ],
   },
 
   visit: {
     kicker: "Visit the farm",
-    title: "Come and pick your fish",
-    body: "You are welcome to see the ponds and choose your fish in person. Message us before you come.",
+    title: "Come and pick your items",
+    body: "You are welcome to see the ponds and choose your items in person. Message us before you come.",
     address: "Address",
     directions: "Get directions",
     map: "Open in Google Maps",
@@ -118,7 +118,7 @@ const ml: Dictionary = {
     tagline: "Find your need and feel the reality",
     taglineAlt: "നിങ്ങളുടെ ആവശ്യം കണ്ടെത്തൂ, യാഥാർത്ഥ്യം അനുഭവിക്കൂ",
     body: "ഞങ്ങളുടെ കുടുംബ കുളങ്ങളിൽ നിന്നുള്ള അലങ്കാര മത്സ്യങ്ങളും ഭക്ഷ്യ മത്സ്യങ്ങളും, ന്യായമായ വിലയിൽ. ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് ഇന്ത്യയിലെവിടെയും സുരക്ഷിതമായി എത്തിക്കുന്നു.",
-    seeFish: "ഞങ്ങളുടെ മീനുകൾ കാണൂ",
+    seeFish: "ഞങ്ങളുടെ ഉൽപ്പന്നങ്ങൾ കാണൂ",
     hint: "കുളത്തിൽ തൊട്ടുനോക്കൂ",
   },
 
@@ -130,14 +130,14 @@ const ml: Dictionary = {
   ],
 
   fish: {
-    kicker: "പ്രധാന മീനുകൾ",
+    kicker: "പ്രധാന ഉൽപ്പന്നങ്ങൾ",
     title: "ഞങ്ങളുടെ കുളങ്ങളിൽ നിന്ന് നേരിട്ട്",
     body: "ഫാമിലെ ചില പ്രിയപ്പെട്ടവ. 'അന്വേഷിക്കൂ' അമർത്തിയാൽ ഇന്നത്തെ സ്റ്റോക്കും വിലയും വാട്സ്ആപ്പിൽ അറിയിക്കാം.",
     enquire: "അന്വേഷിക്കൂ",
     price: "വിലയ്ക്ക് മെസേജ് ചെയ്യൂ",
     viewAll: "എല്ലാ ഉൽപ്പന്നങ്ങളും കാണൂ",
     allTitle: "ഞങ്ങളുടെ എല്ലാ ഉൽപ്പന്നങ്ങളും",
-    allBody: "ഞങ്ങളുടെ എല്ലാ മീനുകളും തീറ്റയും സാധനങ്ങളും. ഫോട്ടോകൾക്കും വിശദാംശങ്ങൾക്കും ഒന്നിൽ തൊടൂ.",
+    allBody: "ഞങ്ങളുടെ എല്ലാ ഉൽപ്പന്നങ്ങളും. ഫോട്ടോകൾക്കും വിശദാംശങ്ങൾക്കും ഒന്നിൽ തൊടൂ.",
     all: "എല്ലാം",
     search: "ഉൽപ്പന്നം തിരയൂ",
     none: "നിങ്ങൾ തിരഞ്ഞ ഉൽപ്പന്നം കണ്ടെത്തിയില്ല.",
@@ -150,7 +150,7 @@ const ml: Dictionary = {
     noDescription: "വിശദാംശങ്ങൾക്കും ഇന്നത്തെ സ്റ്റോക്കിനും ഡെലിവറിക്കും വാട്സ്ആപ്പിൽ മെസേജ് ചെയ്യൂ.",
     delivery: "ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് സുരക്ഷിത കൊറിയറിൽ ഇന്ത്യയിലെവിടെയും അയയ്ക്കുന്നു.",
     outOfStock: "സ്റ്റോക്കില്ല",
-    empty: "മീനുകളുടെ ലിസ്റ്റ് പുതുക്കിക്കൊണ്ടിരിക്കുന്നു. ഇന്നത്തെ സ്റ്റോക്കും വിലയും അറിയാൻ വാട്സ്ആപ്പിൽ മെസേജ് ചെയ്യൂ.",
+    empty: "ഉൽപ്പന്നങ്ങളുടെ ലിസ്റ്റ് പുതുക്കിക്കൊണ്ടിരിക്കുന്നു. ഇന്നത്തെ സ്റ്റോക്കും വിലയും അറിയാൻ വാട്സ്ആപ്പിൽ മെസേജ് ചെയ്യൂ.",
     categories: { guppy: "ഗപ്പി", swordtail: "സ്വോർഡ്ടെയിൽ", fry: "കുഞ്ഞുങ്ങൾ", food: "മീൻ തീറ്റ" },
   },
 
@@ -185,16 +185,16 @@ const ml: Dictionary = {
     kicker: "എങ്ങനെ ഓർഡർ ചെയ്യാം",
     title: "മൂന്ന് എളുപ്പ വഴികൾ",
     steps: [
-      { title: "മീൻ തിരഞ്ഞെടുക്കൂ", text: "ഇവിടെയോ ഞങ്ങളുടെ ഇൻസ്റ്റഗ്രാമിലോ നോക്കി ഇഷ്ടമുള്ളത് കണ്ടെത്തൂ." },
-      { title: "വാട്സ്ആപ്പിൽ മെസേജ് ചെയ്യൂ", text: "മീനും എണ്ണവും പറയൂ. സ്റ്റോക്കും വിലയും ഞങ്ങൾ അറിയിക്കും." },
+      { title: "ഉൽപ്പന്നങ്ങൾ തിരഞ്ഞെടുക്കൂ", text: "ഇവിടെയോ ഞങ്ങളുടെ ഇൻസ്റ്റഗ്രാമിലോ നോക്കി ഇഷ്ടമുള്ളത് കണ്ടെത്തൂ." },
+      { title: "വാട്സ്ആപ്പിൽ മെസേജ് ചെയ്യൂ", text: "ഉൽപ്പന്നവും എണ്ണവും പറയൂ. സ്റ്റോക്കും വിലയും ഞങ്ങൾ അറിയിക്കും." },
       { title: "സുരക്ഷിത കൊറിയറിൽ കൈപ്പറ്റൂ", text: "ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് ഇന്ത്യയിലെവിടെയും അയയ്ക്കുന്നു." },
     ],
   },
 
   visit: {
     kicker: "ഫാം സന്ദർശിക്കൂ",
-    title: "നേരിട്ട് വന്ന് മീൻ തിരഞ്ഞെടുക്കൂ",
-    body: "കുളങ്ങൾ കാണാനും മീനുകളെ നേരിട്ട് തിരഞ്ഞെടുക്കാനും സ്വാഗതം. വരുന്നതിന് മുമ്പ് ഒരു മെസേജ് അയയ്ക്കൂ.",
+    title: "നേരിട്ട് വന്ന് തിരഞ്ഞെടുക്കൂ",
+    body: "കുളങ്ങൾ കാണാനും ഉൽപ്പന്നങ്ങൾ നേരിട്ട് തിരഞ്ഞെടുക്കാനും സ്വാഗതം. വരുന്നതിന് മുമ്പ് ഒരു മെസേജ് അയയ്ക്കൂ.",
     address: "വിലാസം",
     directions: "വഴി കാണൂ",
     map: "ഗൂഗിൾ മാപ്പിൽ തുറക്കൂ",

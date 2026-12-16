@@ -112,7 +112,7 @@ export function ProductDetailView({ product }: { product: ProductDetail }) {
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href={enquiryLink(product.name.en)} size="lg" className="w-full sm:w-auto">
+              <Button href={enquiryLink(product.name.en, product.slug)} size="lg" className="w-full sm:w-auto">
                 <WhatsAppIcon />
                 {t.fish.orderThis}
               </Button>

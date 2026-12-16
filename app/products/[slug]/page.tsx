@@ -17,7 +17,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [product, { site }] = await Promise.all([getProduct((await params).slug), getSiteContent()]);
-  if (!product) return { title: `Fish not found · ${site.name}` };
+  if (!product) return { title: `Product not found · ${site.name}` };
   const title = `${product.name.en} · ${site.name}`;
   const description =
     product.description.en?.slice(0, 160) ||

@@ -8,15 +8,24 @@ import { enquiryLink, whatsappLink } from "@/lib/whatsapp";
 const SiteContext = createContext<SiteContent>({ site: emptySite, instagramPosts: [], videos: [], socials: [] });
 
 /** Shares the admin-edited site details with every component on the page. */
-export function SiteProvider({ value, children }: { value: SiteContent; children: ReactNode }) {
-  return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;
+const SiteUrlContext = createContext("");
+
+export function SiteProvider({ value, siteUrl, children }: { value: SiteContent; siteUrl: string; children: ReactNode }) {
+  return (
+    <SiteContext.Provider value={value}>
+      <SiteUrlContext.Provider value={siteUrl}>{children}</SiteUrlContext.Provider>
+    </SiteContext.Provider>
+  );
 }
 
 export function useSite() {
   const content = useContext(SiteContext);
+  const siteUrl = useContext(SiteUrlContext);
   return {
     ...content,
     whatsappLink: (message?: string) => whatsappLink(content.site, message),
-    enquiryLink: (name: string) => enquiryLink(content.site, name),
+    /** WhatsApp link asking about a product; with its slug, the message includes the product's page. */
+    enquiryLink: (name: string, slug?: string) =>
+      enquiryLink(content.site, name, slug && siteUrl ? `${siteUrl}/products/${slug}` : undefined),
   };
 }

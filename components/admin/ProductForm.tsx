@@ -140,7 +140,7 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
       <label className="card flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-4 py-3.5">
         <span>
           <span className="block text-sm font-medium text-silver">Show on homepage</span>
-          <span className="block text-xs text-mist">Featured fish section. Choose 6 to 8 products.</span>
+          <span className="block text-xs text-mist">Featured products section. Choose 6 to 8 products.</span>
         </span>
         <input
           type="checkbox"

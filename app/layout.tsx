@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
 import { SiteProvider } from "@/components/SiteProvider";
 import { getSiteContent } from "@/lib/site-content";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -12,10 +13,6 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
 
 const title = "Midhula Farm Hut · Farm-bred guppies from Thrissur, Kerala";
 
@@ -60,7 +57,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <noscript>
           <style>{".reveal{opacity:1;transform:none}"}</style>
         </noscript>
-        <SiteProvider value={content}>{children}</SiteProvider>
+        <SiteProvider value={content} siteUrl={siteUrl}>{children}</SiteProvider>
       </body>
     </html>
   );
