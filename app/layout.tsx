@@ -15,7 +15,7 @@ const outfit = Outfit({
 });
 
 
-const title = "Midhula Farm Hut · Farm-bred guppies from Thrissur, Kerala";
+const title = "Midhula Farm Hut · Farm-Raised Fish from Thrissur, Kerala";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getSiteContent();

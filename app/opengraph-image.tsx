@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // Share image for WhatsApp, Instagram and other link previews.
-export const alt = "Midhula Farm Hut · Farm-bred guppies from Thrissur, Kerala";
+export const alt = "Midhula Farm Hut · Farm-Raised Fish from Thrissur, Kerala";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +32,7 @@ export default async function OpengraphImage() {
             Midhula Farm Hut
           </div>
           <div style={{ fontSize: 36, marginTop: 20, color: "#a3a3b0" }}>
-            Farm-bred guppies, swordtails and fish food. Order on WhatsApp.
+            Farm-raised fish, fish food and supplies. Order via WhatsApp.
           </div>
         </div>
       </div>
