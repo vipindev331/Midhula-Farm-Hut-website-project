@@ -6,6 +6,7 @@ import type { Fish } from "@/content/fish";
 import { useLang } from "@/lib/language";
 import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
+import { AddToCart } from "./AddToCart";
 import { FishArt } from "./FishArt";
 import { WhatsAppIcon } from "./Icons";
 
@@ -78,26 +79,30 @@ export function FishCard({ fish }: { fish: Fish }) {
         <p lang="ml" className="font-ml text-sm text-mist">
           {fish.name.ml}
         </p>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+        <div className="mt-auto pt-4">
           {fish.price ? (
-            <span className="leading-tight">
-              <span className="block font-display text-lg font-bold text-silver">
+            <p className="flex items-baseline gap-1.5">
+              <span className="font-display text-lg font-bold text-silver">
                 ₹{new Intl.NumberFormat("en-IN").format(fish.price.amount)}
               </span>
-              {fish.price.unit ? <span className="block text-xs text-mist">{fish.price.unit}</span> : null}
-            </span>
+              {fish.price.unit ? <span className="text-xs text-mist">{fish.price.unit}</span> : null}
+            </p>
           ) : (
-            <span className="text-xs text-mist">{t.fish.price}</span>
+            <p className="text-sm text-mist">{t.fish.price}</p>
           )}
-          <Button
-            href={enquiryLink(fish.name.en, fish.slug)}
-            size="sm"
-            className="z-10"
-            aria-label={`${t.fish.enquire}: ${fish.name.en}`}
-          >
-            <WhatsAppIcon width={16} height={16} />
-            {t.fish.enquire}
-          </Button>
+          {/* both sit above the card-wide link */}
+          <div className="relative z-10 mt-3 grid grid-cols-2 gap-2">
+            <AddToCart fish={fish} className="w-full px-2" />
+            <Button
+              href={enquiryLink(fish.name.en, fish.slug)}
+              size="sm"
+              className="w-full px-2 whitespace-nowrap"
+              aria-label={`${t.fish.enquire}: ${fish.name.en}`}
+            >
+              <WhatsAppIcon width={16} height={16} />
+              {t.fish.enquire}
+            </Button>
+          </div>
         </div>
       </div>
     </article>

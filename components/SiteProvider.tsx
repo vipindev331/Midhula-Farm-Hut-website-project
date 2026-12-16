@@ -3,6 +3,8 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { emptySite } from "@/content/site";
 import type { SiteContent } from "@/lib/site-content";
+import type { CartItem } from "@/lib/cart";
+import { cartMessage } from "@/lib/cart-message";
 import { enquiryLink, whatsappLink } from "@/lib/whatsapp";
 
 const SiteContext = createContext<SiteContent>({ site: emptySite, instagramPosts: [], videos: [], socials: [] });
@@ -27,5 +29,10 @@ export function useSite() {
     /** WhatsApp link asking about a product; with its slug, the message includes the product's page. */
     enquiryLink: (name: string, slug?: string) =>
       enquiryLink(content.site, name, slug && siteUrl ? `${siteUrl}/products/${slug}` : undefined),
+    /** The cart as a WhatsApp message, and the link that opens it. */
+    cartMessage: (items: CartItem[]) => cartMessage(content.site.name, items, siteUrl),
+    cartLink: (items: CartItem[]) => whatsappLink(content.site, cartMessage(content.site.name, items, siteUrl)),
+    /** False when only the business link is set: it cannot carry a typed message. */
+    canPrefill: Boolean(content.site.whatsappNumber),
   };
 }

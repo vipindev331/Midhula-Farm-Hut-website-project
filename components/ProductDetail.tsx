@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { MAX_QTY } from "@/lib/cart";
 import { useLang } from "@/lib/language";
 import { useSite } from "./SiteProvider";
 import type { ProductDetail } from "@/lib/products";
 import { Button } from "./Button";
+import { AddToCart } from "./AddToCart";
 import { FishArt } from "./FishArt";
 import { ArrowIcon, TruckIcon, WhatsAppIcon } from "./Icons";
 
@@ -20,6 +22,7 @@ export function ProductDetailView({ product }: { product: ProductDetail }) {
   const { t, lang } = useLang();
   const { enquiryLink } = useSite();
   const [active, setActive] = useState(0);
+  const [qty, setQty] = useState(1);
   const photo = product.images[active];
   const description = (lang === "ml" ? product.description.ml || product.description.en : product.description.en || product.description.ml) ?? "";
   const stockText = { in_stock: t.fish.inStock, low_stock: t.fish.lowStock, out_of_stock: t.fish.outOfStock }[product.stock];
@@ -111,7 +114,33 @@ export function ProductDetailView({ product }: { product: ProductDetail }) {
               {description || t.fish.noDescription}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              {product.stock !== "out_of_stock" ? (
+                <div role="group" aria-label={t.cart.qty} className="flex h-14 items-center justify-between rounded-full border border-line sm:w-36">
+                  <button
+                    type="button"
+                    onClick={() => setQty((q) => Math.max(1, q - 1))}
+                    disabled={qty <= 1}
+                    aria-label={t.cart.less}
+                    className="grid h-14 w-14 place-items-center text-xl text-silver disabled:opacity-30"
+                  >
+                    −
+                  </button>
+                  <span className="text-lg font-semibold text-silver" aria-live="polite">
+                    {qty}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))}
+                    disabled={qty >= MAX_QTY}
+                    aria-label={t.cart.more}
+                    className="grid h-14 w-14 place-items-center text-xl text-silver disabled:opacity-30"
+                  >
+                    +
+                  </button>
+                </div>
+              ) : null}
+              <AddToCart fish={product} qty={qty} size="lg" className="w-full sm:w-auto" />
               <Button href={enquiryLink(product.name.en, product.slug)} size="lg" className="w-full sm:w-auto">
                 <WhatsAppIcon />
                 {t.fish.orderThis}

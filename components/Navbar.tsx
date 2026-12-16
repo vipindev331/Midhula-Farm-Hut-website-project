@@ -6,6 +6,8 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { useLang } from "@/lib/language";
 import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
+import { CartButton } from "./CartButton";
+import { CartDrawer } from "./CartDrawer";
 import { LanguageToggle } from "./LanguageToggle";
 import { LogoBadge } from "./LogoBadge";
 import { WhatsAppIcon } from "./Icons";
@@ -74,13 +76,13 @@ export function Navbar() {
           scrolled || open ? "border-b border-line/70 bg-pond/80 backdrop-blur-xl" : "border-b border-transparent"
         }`}
       >
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:h-20">
-          <Link href="/" onClick={(e) => goTo(e, "/")} className="flex items-center gap-3" aria-label="Midhula Farm Hut, home">
+        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 md:h-20">
+          <Link href="/" onClick={(e) => goTo(e, "/")} className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Midhula Farm Hut, home">
             <LogoBadge size={44} className="md:hidden" />
             <LogoBadge size={52} className="hidden md:block" />
             <span lang="en" className="font-display leading-none">
               <span className="block text-base font-bold tracking-wide text-silver md:text-lg">MIDHULA</span>
-              <span className="block text-[0.7rem] font-semibold tracking-[0.32em] text-mist">FARM HUT</span>
+              <span className="block text-[0.7rem] font-semibold tracking-[0.2em] whitespace-nowrap text-mist min-[400px]:tracking-[0.32em]">FARM HUT</span>
             </span>
           </Link>
 
@@ -98,8 +100,9 @@ export function Navbar() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <LanguageToggle />
+            <CartButton />
             <Button href={whatsappLink()} size="sm" className="hidden whitespace-nowrap md:inline-flex" aria-label={t.order}>
               <WhatsAppIcon width={18} height={18} />
               <span className="xl:hidden">WhatsApp</span>
@@ -154,6 +157,8 @@ export function Navbar() {
           </Button>
         </div>
       </div>
+
+      <CartDrawer />
     </>
   );
 }
