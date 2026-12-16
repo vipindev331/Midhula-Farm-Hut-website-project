@@ -88,3 +88,28 @@ export const CheckIcon = (p: P) => (
     <path d="m5 12.5 4.5 4.5L19 7.5" />
   </svg>
 );
+
+export const TelegramIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...base} {...p}>
+    <path d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6ZM9.2 13.4l9.3-5.9c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.9-4.5Z" />
+  </svg>
+);
+
+export const XIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...base} {...p}>
+    <path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z" />
+  </svg>
+);
+
+export const ThreadsIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" {...base} {...p}>
+    <path d="M16.8 8.3C16 5.6 14 4 11.9 4 7.9 4 5.5 7.2 5.5 12s2.4 8 6.4 8c3 0 5.4-1.8 5.4-4.6 0-2.6-2.1-3.9-5-3.9-2 0-3.3 1-3.3 2.4 0 1.3 1.1 2.1 2.6 2.1 2.6 0 3.6-2.1 3.6-5.6" />
+  </svg>
+);
+
+export const GlobeIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z" />
+  </svg>
+);

@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { site } from "@/content/site";
-import { videos, type Video } from "@/content/videos";
+import type { Video } from "@/content/videos";
 import { useLang } from "@/lib/language";
+import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
 import { PlayIcon, YouTubeIcon } from "./Icons";
 import { Reveal, SectionHeading } from "./Reveal";
@@ -12,6 +12,7 @@ import { Reveal, SectionHeading } from "./Reveal";
 /** Shows a thumbnail first and loads the YouTube player only when tapped. */
 function VideoCard({ video, index }: { video: Video; index: number }) {
   const { t, lang } = useLang();
+  const { site } = useSite();
   const [playing, setPlaying] = useState(false);
   const title = video.title[lang];
   const tones = ["#a0106e", "#2f6fd6", "#3daa4f"];
@@ -48,7 +49,7 @@ function VideoCard({ video, index }: { video: Video; index: number }) {
     <div className="card group relative aspect-video overflow-hidden rounded-2xl">
       {!video.id ? (
         <a
-          href={site.youtube.url}
+          href={site.youtube.url || undefined}
           target="_blank"
           rel="noopener noreferrer"
           className="absolute inset-0"
@@ -80,6 +81,7 @@ function VideoCard({ video, index }: { video: Video; index: number }) {
 
 export function YouTubeSection() {
   const { t } = useLang();
+  const { site, videos } = useSite();
   return (
     <section id="videos" className="relative px-4 py-16 sm:px-6 md:py-24">
       <div
@@ -88,6 +90,8 @@ export function YouTubeSection() {
         aria-hidden
       />
       <SectionHeading kicker={t.videos.kicker} title={t.videos.title} body={t.videos.body} />
+      {/* with no videos added, the Videos link in the header still lands on the channel button */}
+      {videos.length ? (
       <div className="mx-auto mt-14 grid max-w-6xl gap-5 md:grid-cols-3">
         {videos.map((video, i) => (
           <Reveal key={i} delay={i * 0.08}>
@@ -95,6 +99,7 @@ export function YouTubeSection() {
           </Reveal>
         ))}
       </div>
+      ) : null}
       <Reveal className="mt-10 flex justify-center">
         <Button href={site.youtube.url} variant="outline">
           <YouTubeIcon className="text-[#ff4d5e]" />

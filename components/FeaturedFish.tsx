@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { Fish } from "@/content/fish";
 import { useLang } from "@/lib/language";
-import { whatsappLink } from "@/lib/whatsapp";
+import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
 import { FishArt } from "./FishArt";
 import { FishCard } from "./FishCard";
@@ -12,6 +12,7 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 export function FeaturedFish({ fish: featuredFish }: { fish: Fish[] }) {
   const { t } = useLang();
+  const { whatsappLink } = useSite();
   return (
     <section id="fish" className="relative px-4 py-16 sm:px-6 md:py-24">
       <SectionHeading kicker={t.fish.kicker} title={t.fish.title} body={t.fish.body} />

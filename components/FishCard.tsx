@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Fish } from "@/content/fish";
 import { useLang } from "@/lib/language";
-import { enquiryLink } from "@/lib/whatsapp";
+import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
 import { FishArt } from "./FishArt";
 import { WhatsAppIcon } from "./Icons";
@@ -19,6 +19,7 @@ const glow: Record<string, string> = {
 /** A product card: tap opens /products/[slug], Enquire opens WhatsApp. */
 export function FishCard({ fish }: { fish: Fish }) {
   const { t, lang } = useLang();
+  const { enquiryLink } = useSite();
   const accent = fish.art.kind === "guppy" || fish.art.kind === "swordtail" ? fish.art.tail[1] : undefined;
   return (
     <article className="card group relative flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-magenta/60 hover:shadow-[0_20px_60px_-20px_rgba(214,51,143,0.45)]">

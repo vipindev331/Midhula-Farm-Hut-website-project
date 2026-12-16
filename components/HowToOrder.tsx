@@ -1,7 +1,7 @@
 "use client";
 
 import { useLang } from "@/lib/language";
-import { whatsappLink } from "@/lib/whatsapp";
+import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
 import { WhatsAppIcon } from "./Icons";
 import { Reveal, SectionHeading } from "./Reveal";
@@ -10,6 +10,7 @@ const colors = ["#d6338f", "#3daa4f", "#2f6fd6"];
 
 export function HowToOrder() {
   const { t } = useLang();
+  const { whatsappLink } = useSite();
   return (
     <section id="order" className="relative px-4 py-16 sm:px-6 md:py-24">
       <SectionHeading kicker={t.how.kicker} title={t.how.title} />

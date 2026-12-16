@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useLang } from "@/lib/language";
+import { useSite } from "./SiteProvider";
 import type { ProductDetail } from "@/lib/products";
-import { enquiryLink } from "@/lib/whatsapp";
 import { Button } from "./Button";
 import { FishArt } from "./FishArt";
 import { ArrowIcon, TruckIcon, WhatsAppIcon } from "./Icons";
@@ -18,6 +18,7 @@ const stockStyle = {
 
 export function ProductDetailView({ product }: { product: ProductDetail }) {
   const { t, lang } = useLang();
+  const { enquiryLink } = useSite();
   const [active, setActive] = useState(0);
   const photo = product.images[active];
   const description = (lang === "ml" ? product.description.ml || product.description.en : product.description.en || product.description.ml) ?? "";

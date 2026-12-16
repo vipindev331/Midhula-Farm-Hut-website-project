@@ -1,19 +1,48 @@
 "use client";
 
-import { site } from "@/content/site";
+import { platformNames, type SocialPlatform } from "@/content/site";
 import { useLang } from "@/lib/language";
-import { whatsappLink } from "@/lib/whatsapp";
-import { FacebookIcon, InstagramIcon, MailIcon, WhatsAppIcon, YouTubeIcon } from "./Icons";
+import {
+  FacebookIcon,
+  GlobeIcon,
+  InstagramIcon,
+  MailIcon,
+  TelegramIcon,
+  ThreadsIcon,
+  WhatsAppIcon,
+  XIcon,
+  YouTubeIcon,
+} from "./Icons";
 import { LogoBadge } from "./LogoBadge";
+import { useSite } from "./SiteProvider";
+
+const icons: Record<SocialPlatform, typeof MailIcon> = {
+  instagram: InstagramIcon,
+  youtube: YouTubeIcon,
+  facebook: FacebookIcon,
+  whatsapp: WhatsAppIcon,
+  telegram: TelegramIcon,
+  x: XIcon,
+  threads: ThreadsIcon,
+  email: MailIcon,
+  website: GlobeIcon,
+};
 
 export function Footer({ year }: { year: number }) {
   const { t } = useLang();
-  const socials = [
-    { href: site.instagram.url, label: "Instagram", Icon: InstagramIcon },
-    { href: site.youtube.url, label: "YouTube", Icon: YouTubeIcon },
-    { href: site.facebook.url, label: "Facebook", Icon: FacebookIcon },
-    { href: whatsappLink(), label: "WhatsApp", Icon: WhatsAppIcon },
-  ];
+  const { site, socials: links, whatsappLink } = useSite();
+  const socials = links
+    .map((l) => ({
+      href:
+        l.platform === "whatsapp" && !l.url
+          ? whatsappLink()
+          : l.platform === "email" && !l.url.startsWith("mailto:")
+            ? `mailto:${l.url}`
+            : l.url,
+      label: l.label || platformNames[l.platform],
+      Icon: icons[l.platform],
+    }))
+    .filter((l) => l.href && l.href !== "mailto:");
   return (
     <footer className="relative border-t border-line bg-[#07070b] px-4 pt-16 pb-10 sm:px-6">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 text-center md:flex-row md:items-start md:justify-between md:text-left">
@@ -22,6 +51,7 @@ export function Footer({ year }: { year: number }) {
           <div>
             <p className="font-display text-2xl font-bold text-silver">{site.name}</p>
             <p className="mt-1 text-mist">{site.tagline}</p>
+            {site.email ? (
             <a
               href={`mailto:${site.email}`}
               className="mt-4 inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-magenta-soft"
@@ -29,14 +59,16 @@ export function Footer({ year }: { year: number }) {
               <MailIcon width={18} height={18} />
               {site.email}
             </a>
+            ) : null}
           </div>
         </div>
 
+        {socials.length ? (
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-mist uppercase">{t.footer.follow}</p>
-          <ul className="mt-4 flex gap-3">
-            {socials.map(({ href, label, Icon }) => (
-              <li key={label}>
+          <ul className="mt-4 flex flex-wrap justify-center gap-3 md:justify-start">
+            {socials.map(({ href, label, Icon }, i) => (
+              <li key={`${label}-${i}`}>
                 <a
                   href={href}
                   target="_blank"
@@ -50,12 +82,13 @@ export function Footer({ year }: { year: number }) {
             ))}
           </ul>
         </div>
+        ) : null}
       </div>
       <div className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-line pt-6 text-xs text-mist sm:flex-row">
         <p>
           © {year} {site.name}. {t.footer.rights}
         </p>
-        <p>{site.address.lines[1]}</p>
+        <p>{site.address.lines[1] ?? site.address.lines[0]}</p>
       </div>
     </footer>
   );

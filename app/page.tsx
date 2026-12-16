@@ -8,15 +8,18 @@ import { OurStory } from "@/components/OurStory";
 import { TrustStrip } from "@/components/TrustStrip";
 import { VisitFarm } from "@/components/VisitFarm";
 import { YouTubeSection } from "@/components/YouTubeSection";
-import { site } from "@/content/site";
 import { getFeaturedFish } from "@/lib/products";
+import { getSiteContent } from "@/lib/site-content";
 
 // Rebuild the page in the background at most once a minute, so products the
 // owner changes in Supabase appear without a redeploy.
 export const revalidate = 60;
 
-// Structured data so Google can show the farm as a local business.
-const jsonLd = {
+export default async function Home() {
+  const [fish, { site, socials }] = await Promise.all([getFeaturedFish(), getSiteContent()]);
+
+  // Structured data so Google can show the farm as a local business.
+  const jsonLd = {
   "@context": "https://schema.org",
   "@type": "PetStore",
   name: site.name,
@@ -32,11 +35,10 @@ const jsonLd = {
     addressCountry: "IN",
   },
   hasMap: site.mapUrl,
-  sameAs: [site.instagram.url, site.youtube.url],
-};
-
-export default async function Home() {
-  const fish = await getFeaturedFish();
+  sameAs: [...new Set([site.instagram.url, site.youtube.url, ...socials.map((s) => s.url)])].filter((u) =>
+    u.startsWith("http"),
+  ),
+  };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

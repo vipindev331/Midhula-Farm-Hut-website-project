@@ -29,6 +29,8 @@ export function Button({ variant = "primary", size = "md", className = "", onPoi
     span.addEventListener("animationend", () => span.remove());
   };
 
+  if (!rest.href) return null; // e.g. a link not filled in yet in the admin panel
+
   const external = typeof rest.href === "string" && rest.href.startsWith("http");
   return (
     <a

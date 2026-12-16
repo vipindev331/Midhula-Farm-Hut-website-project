@@ -1,14 +1,14 @@
 "use client";
 
-import { site } from "@/content/site";
 import { useLang } from "@/lib/language";
+import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
 import { ArrowIcon, PinIcon, WhatsAppIcon } from "./Icons";
-import { whatsappLink } from "@/lib/whatsapp";
 import { Reveal, SectionHeading } from "./Reveal";
 
 export function VisitFarm() {
   const { t } = useLang();
+  const { site, whatsappLink } = useSite();
   return (
     <section id="contact" className="relative px-4 py-16 sm:px-6 md:py-24">
       <div className="card relative mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] lg:grid-cols-2">
@@ -46,7 +46,7 @@ export function VisitFarm() {
 
         {/* stylised map: a link to the farm on Google Maps */}
         <a
-          href={site.mapUrl}
+          href={site.mapUrl || undefined}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${t.visit.map}: ${site.name}`}

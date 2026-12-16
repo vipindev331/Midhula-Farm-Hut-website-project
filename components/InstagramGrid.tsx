@@ -2,15 +2,14 @@
 
 import Image from "next/image";
 import type { FishArt as Art } from "@/content/fish";
-import { instagramPosts } from "@/content/instagram";
-import { site } from "@/content/site";
 import { useLang } from "@/lib/language";
+import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
 import { FishArt } from "./FishArt";
 import { InstagramIcon } from "./Icons";
 import { Reveal, SectionHeading } from "./Reveal";
 
-// Drawings for tiles until real Instagram photos are added (content/instagram.ts)
+// Drawings for tiles that have no photo yet (add photos in admin → Instagram)
 const tileArt: Art[] = [
   { kind: "guppy", body: ["#dfe8f7", "#4b7fe0"], tail: ["#6fa0ff", "#2f6fd6", "#14306b"], pattern: "spots" },
   { kind: "guppy", body: ["#ffffff", "#f6c9c9"], tail: ["#ffffff", "#ff6b6b", "#d6338f"], pattern: "mosaic" },
@@ -22,6 +21,8 @@ const tileArt: Art[] = [
 
 export function InstagramGrid() {
   const { t } = useLang();
+  const { site, instagramPosts } = useSite();
+  if (instagramPosts.length === 0) return null;
   return (
     <section id="instagram" className="relative px-4 py-16 sm:px-6 md:py-24">
       <SectionHeading kicker={t.instagram.kicker} title={t.instagram.title} body={t.instagram.body} />

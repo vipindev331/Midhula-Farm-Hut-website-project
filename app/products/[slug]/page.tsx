@@ -4,8 +4,8 @@ import { Footer } from "@/components/Footer";
 import { HowToOrder } from "@/components/HowToOrder";
 import { Navbar } from "@/components/Navbar";
 import { ProductDetailView } from "@/components/ProductDetail";
-import { site } from "@/content/site";
 import { getProduct } from "@/lib/products";
+import { getSiteContent } from "@/lib/site-content";
 
 // Built on first visit, then refreshed when the admin saves a change.
 export const revalidate = 60;
@@ -16,7 +16,7 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const product = await getProduct((await params).slug);
+  const [product, { site }] = await Promise.all([getProduct((await params).slug), getSiteContent()]);
   if (!product) return { title: `Fish not found · ${site.name}` };
   const title = `${product.name.en} · ${site.name}`;
   const description =
@@ -39,7 +39,7 @@ const availability = {
 };
 
 export default async function FishPage({ params }: Props) {
-  const product = await getProduct((await params).slug);
+  const [product, { site }] = await Promise.all([getProduct((await params).slug), getSiteContent()]);
   if (!product) notFound();
 
   // Structured data so Google can show the product with its price

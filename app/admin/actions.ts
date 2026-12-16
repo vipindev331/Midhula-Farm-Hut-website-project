@@ -20,11 +20,10 @@ import { ACCESS_COOKIE, signInWithPassword, signOutToken } from "@/lib/admin/tok
 
 export type FormState = { error?: string; ok?: string; email?: string } | undefined;
 
-/** Refresh the homepage and the admin pages after a change. */
+/** Refresh every page of the website (and the admin pages) after a change. */
 function publish() {
   updateTag("shop");
-  revalidatePath("/");
-  revalidatePath("/admin", "layout");
+  revalidatePath("/", "layout");
 }
 
 function text(form: FormData, name: string) {

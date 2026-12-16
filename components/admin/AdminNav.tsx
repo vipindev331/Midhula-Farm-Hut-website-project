@@ -7,6 +7,10 @@ const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/categories", label: "Categories" },
+  { href: "/admin/site", label: "Site details" },
+  { href: "/admin/instagram", label: "Instagram" },
+  { href: "/admin/youtube", label: "YouTube" },
+  { href: "/admin/follow", label: "Follow us" },
 ];
 
 export function AdminNav() {

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
 import { useLang } from "@/lib/language";
-import { whatsappLink } from "@/lib/whatsapp";
+import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
 import { LanguageToggle } from "./LanguageToggle";
 import { LogoBadge } from "./LogoBadge";
@@ -12,6 +12,7 @@ import { WhatsAppIcon } from "./Icons";
 
 export function Navbar() {
   const { t } = useLang();
+  const { whatsappLink } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();

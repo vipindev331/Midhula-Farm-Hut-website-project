@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react";
 import type { Fish } from "@/content/fish";
 import { useLang } from "@/lib/language";
+import { useSite } from "./SiteProvider";
 import type { Group } from "@/lib/products";
-import { whatsappLink } from "@/lib/whatsapp";
 import { Button } from "./Button";
 import { FishArt } from "./FishArt";
 import { FishCard } from "./FishCard";
@@ -13,6 +13,7 @@ import { WhatsAppIcon } from "./Icons";
 /** Every product, with category chips and a search box. */
 export function FishCatalog({ fish, groups }: { fish: Fish[]; groups: Group[] }) {
   const { t, lang } = useLang();
+  const { whatsappLink } = useSite();
   const [group, setGroup] = useState("");
   const [query, setQuery] = useState("");
 

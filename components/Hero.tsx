@@ -1,7 +1,7 @@
 "use client";
 
 import { useLang } from "@/lib/language";
-import { whatsappLink } from "@/lib/whatsapp";
+import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
 import { HeroPond } from "./HeroPond";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
@@ -9,6 +9,7 @@ import { LogoBadge } from "./LogoBadge";
 
 export function Hero() {
   const { t, lang } = useLang();
+  const { whatsappLink } = useSite();
   return (
     <section
       id="top"

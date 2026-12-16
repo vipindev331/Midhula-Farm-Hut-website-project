@@ -1,7 +1,7 @@
 "use client";
 
-import { site } from "@/content/site";
 import { useLang } from "@/lib/language";
+import { useSite } from "./SiteProvider";
 import { CheckIcon, PinIcon } from "./Icons";
 import { Reveal, SectionHeading } from "./Reveal";
 
@@ -68,6 +68,7 @@ function PondScene() {
 
 export function OurStory() {
   const { t } = useLang();
+  const { site } = useSite();
   return (
     <section id="farm" className="relative overflow-hidden px-4 py-16 sm:px-6 md:py-24">
       <div
@@ -108,11 +109,13 @@ export function OurStory() {
               </Reveal>
             ))}
           </ul>
-          <Reveal delay={0.4}>
-            <p className="mt-10 font-display text-sm tracking-[0.2em] text-mist uppercase">
-              “{site.tagline}”
-            </p>
-          </Reveal>
+          {site.tagline ? (
+            <Reveal delay={0.4}>
+              <p className="mt-10 font-display text-sm tracking-[0.2em] text-mist uppercase">
+                “{site.tagline}”
+              </p>
+            </Reveal>
+          ) : null}
         </div>
       </div>
     </section>
