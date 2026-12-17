@@ -61,13 +61,6 @@ export function Hero() {
               <ArrowIcon width={18} height={18} />
             </Button>
           </div>
-          <p className="mt-8 hidden items-center gap-2 text-xs tracking-[0.18em] text-mist/80 uppercase md:inline-flex" aria-hidden>
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-water-soft opacity-60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-water-soft" />
-            </span>
-            {t.hero.hint}
-          </p>
         </div>
       </div>
     </section>

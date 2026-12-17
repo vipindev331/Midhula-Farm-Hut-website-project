@@ -35,7 +35,6 @@ const en = {
     tagline: "Discover the beauty of aquarium life",
     body: "Ornamental and edible fish from our family ponds, at prices that make sense. Packed with care and shipped safely across India.",
     seeFish: "Explore Our Shop",
-    hint: "Explore the Pond",
   },
 
   trust: [
@@ -159,7 +158,6 @@ const ml: Dictionary = {
     tagline: "Discover the beauty of aquarium life",
     body: "ഞങ്ങളുടെ കുടുംബ കുളങ്ങളിൽ നിന്നുള്ള അലങ്കാര മത്സ്യങ്ങളും ഭക്ഷ്യ മത്സ്യങ്ങളും, ന്യായമായ വിലയിൽ. ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് ഇന്ത്യയിലെവിടെയും സുരക്ഷിതമായി എത്തിക്കുന്നു.",
     seeFish: "ഞങ്ങളുടെ ഷോപ്പ് കാണൂ",
-    hint: "കുളം കണ്ടറിയൂ",
   },
 
   trust: [
