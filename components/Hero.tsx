@@ -38,11 +38,11 @@ export function Hero() {
             <span className="h-1.5 w-1.5 rounded-full bg-leaf shadow-[0_0_10px_2px_rgba(61,170,79,0.7)]" aria-hidden />
             {t.hero.eyebrow}
           </p>
-          <h1 lang="en" className="font-display text-[2.3rem] leading-[1.04] min-[400px]:text-[2.6rem] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            <span className="text-metal">Discover the beauty</span>{" "}
-            <span className="text-metal">of </span>
+          <h1 lang="en" className="font-display text-[2.1rem] leading-[1.06] min-[400px]:text-[2.4rem] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <span className="block text-metal">Find Your Favourite Fish.</span>
+            <span className="text-metal">Build Your </span>
             <span className="whitespace-nowrap bg-gradient-to-r from-magenta-light via-[#e86bb3] to-water-soft bg-clip-text text-transparent">
-              aquarium life
+              Dream Aquarium
             </span>
           </h1>
           <p
