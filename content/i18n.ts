@@ -34,7 +34,7 @@ const en = {
     eyebrow: "Farm-Raised Fish · Thrissur, Kerala",
     tagline: "Find Your Favourite Fish. Build Your Dream Aquarium",
     body: "Shop beautiful ornamental fish, quality fish food and aquarium accessories, all in one place.",
-    seeFish: "Explore Our Shop",
+    seeFish: "Shop Now",
   },
 
   trust: [
@@ -157,7 +157,7 @@ const ml: Dictionary = {
     eyebrow: "ഫാമിൽ വളർത്തിയ മത്സ്യങ്ങൾ · തൃശൂർ, കേരളം",
     tagline: "Find Your Favourite Fish. Build Your Dream Aquarium",
     body: "മനോഹരമായ അലങ്കാര മത്സ്യങ്ങൾ, ഗുണമേന്മയുള്ള മത്സ്യത്തീറ്റ, അക്വേറിയം ആക്സസറികൾ — എല്ലാം ഒരിടത്ത്.",
-    seeFish: "ഞങ്ങളുടെ ഷോപ്പ് കാണൂ",
+    seeFish: "ഇപ്പോൾ വാങ്ങൂ",
   },
 
   trust: [
