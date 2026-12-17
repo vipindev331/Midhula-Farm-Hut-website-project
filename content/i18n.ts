@@ -33,7 +33,6 @@ const en = {
   hero: {
     eyebrow: "Farm-Raised Fish · Thrissur, Kerala",
     tagline: "Discover the beauty of aquarium life",
-    taglineAlt: "അക്വേറിയം ജീവിതത്തിന്റെ സൗന്ദര്യം കണ്ടെത്തൂ",
     body: "Ornamental and edible fish from our family ponds, at prices that make sense. Packed with care and shipped safely across India.",
     seeFish: "Explore Our Shop",
     hint: "Explore the Pond",
@@ -158,7 +157,6 @@ const ml: Dictionary = {
   hero: {
     eyebrow: "ഫാമിൽ വളർത്തിയ മത്സ്യങ്ങൾ · തൃശൂർ, കേരളം",
     tagline: "Discover the beauty of aquarium life",
-    taglineAlt: "അക്വേറിയം ജീവിതത്തിന്റെ സൗന്ദര്യം കണ്ടെത്തൂ",
     body: "ഞങ്ങളുടെ കുടുംബ കുളങ്ങളിൽ നിന്നുള്ള അലങ്കാര മത്സ്യങ്ങളും ഭക്ഷ്യ മത്സ്യങ്ങളും, ന്യായമായ വിലയിൽ. ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് ഇന്ത്യയിലെവിടെയും സുരക്ഷിതമായി എത്തിക്കുന്നു.",
     seeFish: "ഞങ്ങളുടെ ഷോപ്പ് കാണൂ",
     hint: "കുളം കണ്ടറിയൂ",

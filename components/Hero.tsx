@@ -45,9 +45,6 @@ export function Hero() {
               aquarium life
             </span>
           </h1>
-          <p lang="ml" className="mt-4 font-ml text-lg font-semibold text-silver/85 sm:text-xl">
-            {t.hero.taglineAlt}
-          </p>
           <p
             lang={lang}
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-mist sm:text-lg lg:mx-0"
