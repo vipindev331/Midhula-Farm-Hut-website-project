@@ -70,14 +70,17 @@ export function MoveButtons({
 }
 
 /** Loads admin data; explains how to fix a database that lacks the new tables. */
-export async function loadOrExplain<T>(fn: () => Promise<T>): Promise<{ data: T } | { problem: string }> {
+export async function loadOrExplain<T>(
+  fn: () => Promise<T>,
+  migration = "0004_site_content.sql",
+): Promise<{ data: T } | { problem: string }> {
   try {
     return { data: await fn() };
   } catch (error) {
     if (error instanceof DbError && (error.code === "42P01" || error.code === "PGRST205" || /does not exist|schema cache/i.test(error.message))) {
       return {
         problem:
-          "The database does not have this section's table yet. In Supabase, open SQL Editor → New query, paste the file supabase/migrations/0004_site_content.sql, and press Run. Then reload this page.",
+          `The database does not have this section's table yet. In Supabase, open SQL Editor → New query, paste the file supabase/migrations/${migration}, and press Run. Then reload this page.`,
       };
     }
     throw error;

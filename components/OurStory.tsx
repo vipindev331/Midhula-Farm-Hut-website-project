@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLang } from "@/lib/language";
 import { useSite } from "./SiteProvider";
 import { CheckIcon, PinIcon } from "./Icons";
@@ -8,7 +9,7 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 export function OurStory() {
   const { t } = useLang();
-  const { site } = useSite();
+  const { site, farmPhotos } = useSite();
   return (
     <section id="farm" className="relative overflow-hidden px-4 py-16 sm:px-6 md:py-24">
       <div
@@ -59,6 +60,28 @@ export function OurStory() {
           ) : null}
         </div>
       </div>
+
+      {/* photos of the farm, added in admin -> Farm photos (up to 3) */}
+      {farmPhotos.length > 0 ? (
+        <ul className="mx-auto mt-14 flex max-w-7xl flex-wrap justify-center gap-3 md:mt-20 md:gap-4">
+          {farmPhotos.map((photo, i) => (
+            <Reveal
+              as="li"
+              key={photo.src}
+              delay={(i % 3) * 0.07}
+              className="card relative aspect-[4/3] w-[calc(50%-0.375rem)] overflow-hidden rounded-2xl md:w-[calc(33.333%-0.667rem)]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt || `${site.name}: farm photo ${i + 1}`}
+                fill
+                sizes="(max-width: 768px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </Reveal>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }

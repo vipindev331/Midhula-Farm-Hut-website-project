@@ -7,7 +7,7 @@ import type { CartItem } from "@/lib/cart";
 import { cartMessage } from "@/lib/cart-message";
 import { enquiryLink, whatsappLink } from "@/lib/whatsapp";
 
-const SiteContext = createContext<SiteContent>({ site: emptySite, instagramPosts: [], videos: [], socials: [] });
+const SiteContext = createContext<SiteContent>({ site: emptySite, instagramPosts: [], videos: [], socials: [], farmPhotos: [] });
 
 /** Shares the admin-edited site details with every component on the page. */
 const SiteUrlContext = createContext("");

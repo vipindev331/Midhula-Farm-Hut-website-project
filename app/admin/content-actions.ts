@@ -8,7 +8,7 @@ import { redirect } from "next/navigation";
 import { socialPlatforms, type SocialPlatform } from "@/content/site";
 import { requireAdmin } from "@/lib/admin/auth";
 import { count, db, DbError, slugify, storageRemove, storageUpload, uuid } from "@/lib/admin/db";
-import { MAX_INSTAGRAM_POSTS, MAX_VIDEOS } from "@/lib/admin/limits";
+import { MAX_FARM_PHOTOS, MAX_INSTAGRAM_POSTS, MAX_VIDEOS } from "@/lib/admin/limits";
 
 /** Refresh every page of the website after a change. */
 function publish() {
@@ -42,6 +42,9 @@ function link(value: string, label: string, required = false) {
 function message(error: unknown) {
   if (error instanceof Invalid) return error.message;
   if (error instanceof DbError) {
+    if (/farm_photos/.test(error.message) && (error.code === "42P01" || /does not exist|schema cache/i.test(error.message))) {
+      return "The database is missing the farm photos table. Run supabase/migrations/0006_farm_photos.sql in the Supabase SQL Editor.";
+    }
     if (error.code === "42P01" || /does not exist|schema cache/i.test(error.message)) {
       return "The database is missing the new tables. Run supabase/migrations/0004_site_content.sql in the Supabase SQL Editor.";
     }
@@ -209,6 +212,48 @@ export async function deleteInstagramPost(id: string) {
 
 export async function moveInstagramPost(id: string, direction: "up" | "down") {
   await run(IG, "Order saved.", (token) => move(token, "instagram_posts", id, direction));
+}
+
+// ---------------------------------------------------------------------------
+// Farm photos
+// ---------------------------------------------------------------------------
+
+const FARM = "/admin/farm";
+
+export async function saveFarmPhoto(form: FormData) {
+  const id = text(form, "id");
+  await run(FARM, id ? "Photo saved." : "Photo added.", async (token) => {
+    const alt_text = text(form, "alt_text");
+    if (!id) {
+      await checkLimit(token, "farm_photos", MAX_FARM_PHOTOS, "farm photos");
+      const photo = await uploadPhoto(token, form, "farm");
+      if (!photo) throw new Invalid("Choose a photo to add.");
+      await db(token, "farm_photos", {
+        method: "POST",
+        body: { image_path: photo, alt_text, sort_order: await nextOrder(token, "farm_photos") },
+      });
+      return;
+    }
+    const [old] = await db<{ image_path: string }[]>(token, `farm_photos?select=image_path&id=eq.${uuid(id)}`);
+    const photo = await uploadPhoto(token, form, "farm");
+    await db(token, `farm_photos?id=eq.${uuid(id)}`, {
+      method: "PATCH",
+      body: photo ? { alt_text, image_path: photo } : { alt_text },
+    });
+    if (photo && old?.image_path) await storageRemove(token, [old.image_path]);
+  });
+}
+
+export async function deleteFarmPhoto(id: string) {
+  await run(FARM, "Photo deleted.", async (token) => {
+    const [photo] = await db<{ image_path: string }[]>(token, `farm_photos?select=image_path&id=eq.${uuid(id)}`);
+    await db(token, `farm_photos?id=eq.${uuid(id)}`, { method: "DELETE" });
+    if (photo?.image_path) await storageRemove(token, [photo.image_path]);
+  });
+}
+
+export async function moveFarmPhoto(id: string, direction: "up" | "down") {
+  await run(FARM, "Order saved.", (token) => move(token, "farm_photos", id, direction));
 }
 
 // ---------------------------------------------------------------------------

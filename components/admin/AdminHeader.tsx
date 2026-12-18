@@ -10,6 +10,7 @@ const links = [
   { href: "/admin/products", label: "Products" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/site", label: "Site details" },
+  { href: "/admin/farm", label: "Farm photos" },
   { href: "/admin/instagram", label: "Instagram" },
   { href: "/admin/youtube", label: "YouTube" },
   { href: "/admin/follow", label: "Follow us" },
