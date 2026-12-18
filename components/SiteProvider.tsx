@@ -5,6 +5,7 @@ import { emptySite } from "@/content/site";
 import type { SiteContent } from "@/lib/site-content";
 import type { CartItem } from "@/lib/cart";
 import { cartMessage } from "@/lib/cart-message";
+import type { DeliveryDetails } from "@/lib/delivery";
 import { enquiryLink, whatsappLink } from "@/lib/whatsapp";
 
 const SiteContext = createContext<SiteContent>({ site: emptySite, instagramPosts: [], videos: [], socials: [], farmPhotos: [] });
@@ -30,8 +31,10 @@ export function useSite() {
     enquiryLink: (name: string, slug?: string) =>
       enquiryLink(content.site, name, slug && siteUrl ? `${siteUrl}/products/${slug}` : undefined),
     /** The cart as a WhatsApp message, and the link that opens it. */
-    cartMessage: (items: CartItem[]) => cartMessage(content.site.name, items, siteUrl),
-    cartLink: (items: CartItem[]) => whatsappLink(content.site, cartMessage(content.site.name, items, siteUrl)),
+    cartMessage: (items: CartItem[], delivery?: DeliveryDetails) =>
+      cartMessage(content.site.name, items, siteUrl, delivery),
+    cartLink: (items: CartItem[], delivery?: DeliveryDetails) =>
+      whatsappLink(content.site, cartMessage(content.site.name, items, siteUrl, delivery)),
     /** False when only the business link is set: it cannot carry a typed message. */
     canPrefill: Boolean(content.site.whatsappNumber),
   };

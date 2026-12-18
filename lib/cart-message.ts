@@ -1,14 +1,17 @@
 import type { CartItem } from "./cart";
+import type { DeliveryDetails } from "./delivery";
+import { formatPhone } from "./delivery";
 
 const rupees = (n: number) => `₹${new Intl.NumberFormat("en-IN").format(n)}`;
 const stockText = { in_stock: "In stock", low_stock: "Few left", out_of_stock: "Out of stock" } as const;
 
 /**
  * The cart as a WhatsApp message: one numbered block per item (name,
- * quantity and price, stock, link), then the totals. *text* is bold in
- * WhatsApp. Always in English so the farm reads every order the same way.
+ * quantity and price, stock, link), then the totals, then where to deliver.
+ * *text* is bold in WhatsApp. Always in English so the farm reads every order
+ * the same way (the customer's details stay as they typed them).
  */
-export function cartMessage(siteName: string, items: CartItem[], siteUrl: string): string {
+export function cartMessage(siteName: string, items: CartItem[], siteUrl: string, delivery?: DeliveryDetails): string {
   const lines = [`Hi ${siteName}, I'd like to order these items:`, ""];
 
   items.forEach((item, i) => {
@@ -34,6 +37,14 @@ export function cartMessage(siteName: string, items: CartItem[], siteUrl: string
     `*Total:* ${rupees(total)}${unpriced ? ` + ${unpriced} item${unpriced > 1 ? "s" : ""} with price to confirm` : ""}`,
   );
   lines.push("------------------------------", "");
+  if (delivery) {
+    lines.push("*Delivery details*");
+    lines.push(`Name: ${delivery.name.trim()}`);
+    lines.push(`Phone: ${formatPhone(delivery.phone)}`);
+    lines.push(`Address: ${delivery.address.trim().replace(/\s*\n\s*/g, ", ")}`);
+    lines.push(`Pincode: ${delivery.pincode.trim()}`);
+    lines.push("");
+  }
   lines.push("Please confirm availability and the delivery charges. Thank you!");
   return lines.join("\n");
 }
