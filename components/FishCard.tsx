@@ -21,6 +21,10 @@ const glow: Record<string, string> = {
 export function FishCard({ fish }: { fish: Fish }) {
   const { t, lang } = useLang();
   const { enquiryLink } = useSite();
+  // one name only: Malayalam when chosen and filled in, otherwise English
+  const mlName = fish.name.ml?.trim();
+  const showMl = lang === "ml" && Boolean(mlName);
+  const name = showMl ? mlName : fish.name.en;
   const accent = fish.art.kind === "guppy" || fish.art.kind === "swordtail" ? fish.art.tail[1] : undefined;
   return (
     <article className="card group relative flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-magenta/35 hover:shadow-[0_16px_40px_-20px_rgba(0,0,0,0.6)]">
@@ -72,18 +76,15 @@ export function FishCard({ fish }: { fish: Fish }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-5">
-        <h3 className="font-display text-lg font-semibold text-silver">
+        <h3 lang={showMl ? "ml" : "en"} className={`text-lg font-semibold text-silver ${showMl ? "font-ml" : "font-display"}`}>
           {/* the link covers the whole card; the Enquire button sits above it */}
           <Link
             href={`/products/${fish.slug}`}
             className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-magenta-light"
           >
-            {fish.name.en}
+            {name}
           </Link>
         </h3>
-        <p lang="ml" className="font-ml text-sm text-mist">
-          {fish.name.ml}
-        </p>
         <div className="mt-auto pt-4">
           {fish.price ? (
             <p className="flex items-baseline gap-1.5">
