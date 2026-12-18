@@ -48,6 +48,8 @@ export async function getFeaturedFish(): Promise<Fish[]> {
       new URLSearchParams({
         select: CARD_FIELDS,
         is_featured: "eq.true",
+        // the homepage highlights only what can be ordered now
+        stock_status: "neq.out_of_stock",
         order: "created_at.asc",
         limit: "8",
       }).toString(),
