@@ -3,7 +3,7 @@
 import { useLang } from "@/lib/language";
 import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
-import { ArrowIcon, PinIcon, WhatsAppIcon } from "./Icons";
+import { ArrowIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
 import { Reveal, SectionHeading } from "./Reveal";
 
 export function VisitFarm() {
@@ -11,6 +11,9 @@ export function VisitFarm() {
   const { site, whatsappLink } = useSite();
   // what the embedded map searches for: the farm's name and address
   const mapQuery = [site.name, ...site.address.lines].filter(Boolean).join(", ");
+  // the WhatsApp number (country code, digits only) shown as e.g. "+91 98765 43210"
+  const phone = site.whatsappNumber;
+  const phoneText = /^91\d{10}$/.test(phone) ? `+91 ${phone.slice(2, 7)} ${phone.slice(7)}` : `+${phone}`;
   return (
     <section id="contact" className="relative px-4 py-16 sm:px-6 md:py-24">
       <div className="card relative mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] lg:grid-cols-2">
@@ -33,6 +36,19 @@ export function VisitFarm() {
                 </span>
               </span>
             </address>
+            {phone ? (
+              <div className="mt-5 flex gap-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-pond text-magenta-soft ring-1 ring-magenta/40">
+                  <PhoneIcon />
+                </span>
+                <span>
+                  <span className="block text-xs font-semibold tracking-[0.18em] text-mist uppercase">{t.visit.phone}</span>
+                  <a href={`tel:+${phone}`} className="mt-1 block whitespace-nowrap text-silver transition-colors hover:text-magenta-light">
+                    {phoneText}
+                  </a>
+                </span>
+              </div>
+            ) : null}
           </Reveal>
           <Reveal delay={0.18} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button href={site.directionsUrl}>
