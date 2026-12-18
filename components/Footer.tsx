@@ -14,6 +14,7 @@ import {
   YouTubeIcon,
 } from "./Icons";
 import { LogoBadge } from "./LogoBadge";
+import { Reveal } from "./Reveal";
 import { useSite } from "./SiteProvider";
 
 const icons: Record<SocialPlatform, typeof MailIcon> = {
@@ -45,7 +46,8 @@ export function Footer({ year }: { year: number }) {
     .filter((l) => l.href && l.href !== "mailto:");
   return (
     <footer className="relative border-t border-line bg-[#07070b] px-4 pt-16 pb-10 sm:px-6">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 text-center md:flex-row md:items-start md:justify-between md:text-left">
+      {/* fades up as it scrolls into view */}
+      <Reveal className="mx-auto flex max-w-7xl flex-col items-center gap-10 text-center md:flex-row md:items-start md:justify-between md:text-left">
         <div className="flex flex-col items-center gap-4 md:flex-row md:items-center">
           <LogoBadge size={140} />
           <div>
@@ -83,7 +85,7 @@ export function Footer({ year }: { year: number }) {
           </ul>
         </div>
         ) : null}
-      </div>
+      </Reveal>
       <div className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-line pt-6 text-xs text-mist sm:flex-row">
         <p>
           © {year} {site.name}. {t.footer.rights}

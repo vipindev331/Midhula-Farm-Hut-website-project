@@ -24,7 +24,7 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
         {/* badge: the drops fall from its blue drips */}
-        <div className="relative mx-auto lg:order-2">
+        <div className="load-in load-in-2 relative mx-auto lg:order-2">
           <div
             className="absolute inset-[-25%] rounded-full"
             style={{ background: "radial-gradient(circle, rgba(214,51,143,0.28), rgba(47,111,214,0.12) 55%, transparent 70%)" }}
@@ -34,11 +34,11 @@ export function Hero() {
         </div>
 
         <div className="relative text-center lg:order-1 lg:text-left">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface/85 px-4 py-1.5 text-xs font-medium tracking-wide text-mist">
+          <p className="load-in mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface/85 px-4 py-1.5 text-xs font-medium tracking-wide text-mist">
             <span className="h-1.5 w-1.5 rounded-full bg-leaf shadow-[0_0_10px_2px_rgba(61,170,79,0.7)]" aria-hidden />
             {t.hero.eyebrow}
           </p>
-          <h1 lang="en" className="font-display text-[2.1rem] leading-[1.06] min-[400px]:text-[2.4rem] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <h1 lang="en" className="load-in load-in-1 font-display text-[2.1rem] leading-[1.06] min-[400px]:text-[2.4rem] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             <span className="block text-metal">Find Your Favourite Fish.</span>
             <span className="text-metal">Build Your </span>
             <span className="whitespace-nowrap bg-gradient-to-r from-magenta-light via-[#e86bb3] to-water-soft bg-clip-text text-transparent">
@@ -47,11 +47,11 @@ export function Hero() {
           </h1>
           <p
             lang={lang}
-            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-mist sm:text-lg lg:mx-0"
+            className="load-in load-in-2 mx-auto mt-6 max-w-xl text-base leading-relaxed text-mist sm:text-lg lg:mx-0"
           >
             {t.hero.body}
           </p>
-          <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <div className="load-in load-in-3 mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Button href={whatsappLink()} size="lg" className="w-full sm:w-auto">
               <WhatsAppIcon />
               {t.order}

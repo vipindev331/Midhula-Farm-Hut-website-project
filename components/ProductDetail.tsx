@@ -35,7 +35,7 @@ export function ProductDetailView({ product }: { product: ProductDetail }) {
 
         <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-14">
           {/* gallery */}
-          <div>
+          <div className="load-in">
             <div
               className="card relative aspect-square overflow-hidden rounded-3xl"
               style={{ background: "radial-gradient(70% 70% at 50% 55%, rgba(214,51,143,0.18), transparent 70%), #111118" }}
@@ -76,7 +76,7 @@ export function ProductDetailView({ product }: { product: ProductDetail }) {
           </div>
 
           {/* details */}
-          <div className="flex flex-col">
+          <div className="load-in load-in-1 flex flex-col">
             <div className="flex flex-wrap items-center gap-2">
               {product.categoryName ? (
                 <span className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-silver">

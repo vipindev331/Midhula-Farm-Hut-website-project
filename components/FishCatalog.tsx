@@ -8,6 +8,7 @@ import type { Group } from "@/lib/products";
 import { Button } from "./Button";
 import { FishArt } from "./FishArt";
 import { FishCard } from "./FishCard";
+import { Reveal } from "./Reveal";
 import { WhatsAppIcon } from "./Icons";
 
 /** Every product, with category chips and a search box. */
@@ -34,10 +35,10 @@ export function FishCatalog({ fish, groups }: { fish: Fish[]; groups: Group[] })
   return (
     <section className="px-4 py-10 sm:px-6 md:py-14">
       <div className="mx-auto max-w-7xl">
-        <h1 className="font-display text-4xl font-bold sm:text-5xl">
+        <h1 className="load-in font-display text-4xl font-bold sm:text-5xl">
           <span className="text-metal">{t.fish.allTitle}</span>
         </h1>
-        <p className="mt-3 max-w-2xl text-mist sm:text-lg">{t.fish.allBody}</p>
+        <p className="load-in load-in-1 mt-3 max-w-2xl text-mist sm:text-lg">{t.fish.allBody}</p>
 
         {fish.length === 0 ? (
           <div className="card mx-auto mt-12 flex max-w-2xl flex-col items-center gap-6 rounded-3xl px-6 py-10 text-center">
@@ -50,7 +51,7 @@ export function FishCatalog({ fish, groups }: { fish: Fish[]; groups: Group[] })
           </div>
         ) : (
           <>
-            <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="load-in load-in-2 mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div role="group" aria-label="Category" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
                 <button type="button" aria-pressed={!group} onClick={() => setGroup("")} className={chip(!group)}>
                   {t.fish.all}
@@ -85,10 +86,11 @@ export function FishCatalog({ fish, groups }: { fish: Fish[]; groups: Group[] })
               <p className="card mt-4 rounded-2xl p-8 text-center text-mist">{t.fish.none}</p>
             ) : (
               <ul className="mt-4 grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-4">
-                {shown.map((f) => (
-                  <li key={f.slug}>
+                {/* each card fades up as it scrolls into view, a row at a time */}
+                {shown.map((f, i) => (
+                  <Reveal as="li" key={f.slug} delay={(i % 4) * 0.06}>
                     <FishCard fish={f} />
-                  </li>
+                  </Reveal>
                 ))}
               </ul>
             )}
