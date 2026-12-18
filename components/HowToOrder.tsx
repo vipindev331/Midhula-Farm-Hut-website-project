@@ -6,7 +6,7 @@ import { Button } from "./Button";
 import { WhatsAppIcon } from "./Icons";
 import { Reveal, SectionHeading } from "./Reveal";
 
-const colors = ["#d6338f", "#3daa4f", "#2f6fd6"];
+const colors = ["#d6338f", "#3daa4f", "#2f6fd6", "#f2c85a"];
 
 export function HowToOrder() {
   const { t } = useLang();
@@ -15,11 +15,11 @@ export function HowToOrder() {
     <section id="order" className="relative px-4 py-16 sm:px-6 md:py-24">
       <SectionHeading kicker={t.how.kicker} title={t.how.title} />
 
-      <ol className="relative mx-auto mt-16 grid max-w-5xl gap-10 md:grid-cols-3 md:gap-6">
-        {/* the line that links the three drops */}
+      <ol className="relative mx-auto mt-16 grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {/* the line that links the four drops (one row, large screens) */}
         <span
-          className="absolute top-8 right-[16%] left-[16%] hidden h-px md:block"
-          style={{ background: "linear-gradient(90deg, #d6338f, #3daa4f, #2f6fd6)", opacity: 0.5 }}
+          className="absolute top-8 right-[12.5%] left-[12.5%] hidden h-px lg:block"
+          style={{ background: "linear-gradient(90deg, #d6338f, #3daa4f, #2f6fd6, #f2c85a)", opacity: 0.5 }}
           aria-hidden
         />
         {t.how.steps.map((step, i) => (

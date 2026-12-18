@@ -3,7 +3,7 @@ export type Lang = "en" | "ml";
 
 const en = {
   skip: "Skip to content",
-  nav: { home: "Home", fish: "Shop", farm: "Our Farm", videos: "Videos", contact: "Contact" },
+  nav: { home: "Home", fish: "Shop", farm: "Our Farm", videos: "Videos", reviews: "Reviews", contact: "Contact" },
   menu: "Menu",
   close: "Close menu",
   cart: {
@@ -110,11 +110,12 @@ const en = {
 
   how: {
     kicker: "How to order",
-    title: "Three easy steps",
+    title: "Four easy steps",
     steps: [
-      { title: "Choose your items", text: "Look through the products here or on our Instagram." },
-      { title: "Message us on WhatsApp", text: "Tell us the items and how many. We confirm stock and price." },
-      { title: "Receive by safe courier", text: "Packed with care and sent anywhere in India." },
+      { title: "Choose your items", text: "Browse our fish, fish food and aquarium accessories." },
+      { title: "Order via WhatsApp", text: "Send us your items and how many. We confirm stock and price." },
+      { title: "Packed with care", text: "We pack every order by hand so your fish travel safely." },
+      { title: "Shipped to you", text: "Sent by safe courier anywhere in India." },
     ],
   },
 
@@ -139,7 +140,7 @@ export type Dictionary = typeof en;
 
 const ml: Dictionary = {
   skip: "ഉള്ളടക്കത്തിലേക്ക് പോകൂ",
-  nav: { home: "ഹോം", fish: "ഷോപ്പ്", farm: "ഞങ്ങളുടെ ഫാം", videos: "വീഡിയോകൾ", contact: "ബന്ധപ്പെടുക" },
+  nav: { home: "ഹോം", fish: "ഷോപ്പ്", farm: "ഞങ്ങളുടെ ഫാം", videos: "വീഡിയോകൾ", reviews: "റിവ്യൂകൾ", contact: "ബന്ധപ്പെടുക" },
   menu: "മെനു",
   close: "മെനു അടയ്ക്കുക",
   cart: {
@@ -246,11 +247,12 @@ const ml: Dictionary = {
 
   how: {
     kicker: "എങ്ങനെ ഓർഡർ ചെയ്യാം",
-    title: "മൂന്ന് എളുപ്പ വഴികൾ",
+    title: "നാല് എളുപ്പ വഴികൾ",
     steps: [
-      { title: "ഉൽപ്പന്നങ്ങൾ തിരഞ്ഞെടുക്കൂ", text: "ഇവിടെയോ ഞങ്ങളുടെ ഇൻസ്റ്റഗ്രാമിലോ നോക്കി ഇഷ്ടമുള്ളത് കണ്ടെത്തൂ." },
-      { title: "വാട്സ്ആപ്പിൽ മെസേജ് ചെയ്യൂ", text: "ഉൽപ്പന്നവും എണ്ണവും പറയൂ. സ്റ്റോക്കും വിലയും ഞങ്ങൾ അറിയിക്കും." },
-      { title: "സുരക്ഷിത കൊറിയറിൽ കൈപ്പറ്റൂ", text: "ശ്രദ്ധയോടെ പാക്ക് ചെയ്ത് ഇന്ത്യയിലെവിടെയും അയയ്ക്കുന്നു." },
+      { title: "ഉൽപ്പന്നങ്ങൾ തിരഞ്ഞെടുക്കൂ", text: "ഞങ്ങളുടെ മത്സ്യങ്ങളും മത്സ്യത്തീറ്റയും അക്വേറിയം ആക്സസറികളും നോക്കി ഇഷ്ടമുള്ളത് കണ്ടെത്തൂ." },
+      { title: "വാട്സ്ആപ്പ് വഴി ഓർഡർ ചെയ്യൂ", text: "ഉൽപ്പന്നവും എണ്ണവും അയയ്ക്കൂ. സ്റ്റോക്കും വിലയും ഞങ്ങൾ അറിയിക്കും." },
+      { title: "ശ്രദ്ധയോടെ പാക്ക് ചെയ്യുന്നു", text: "മീനുകൾ സുരക്ഷിതമായി എത്താൻ ഓരോ ഓർഡറും കൈകൊണ്ട് പാക്ക് ചെയ്യുന്നു." },
+      { title: "നിങ്ങളിലേക്ക് അയയ്ക്കുന്നു", text: "സുരക്ഷിത കൊറിയറിൽ ഇന്ത്യയിലെവിടെയും എത്തിക്കുന്നു." },
     ],
   },
 

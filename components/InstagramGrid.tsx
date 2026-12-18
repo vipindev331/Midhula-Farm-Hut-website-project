@@ -6,7 +6,7 @@ import { useLang } from "@/lib/language";
 import { useSite } from "./SiteProvider";
 import { Button } from "./Button";
 import { FishArt } from "./FishArt";
-import { InstagramIcon } from "./Icons";
+import { InstagramColorIcon, InstagramIcon } from "./Icons";
 import { Reveal, SectionHeading } from "./Reveal";
 
 // Drawings for tiles that have no photo yet (add photos in admin → Instagram)
@@ -74,7 +74,7 @@ export function InstagramGrid() {
 
       <Reveal className="mt-10 flex justify-center">
         <Button href={site.instagram.url} variant="outline">
-          <InstagramIcon />
+          <InstagramColorIcon />
           {t.instagram.follow} · {site.instagram.handle}
         </Button>
       </Reveal>

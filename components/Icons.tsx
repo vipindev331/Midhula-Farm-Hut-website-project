@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement>;
 const base = { width: 20, height: 20, "aria-hidden": true, focusable: false } as const;
@@ -16,6 +16,27 @@ export const InstagramIcon = (p: P) => (
     <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
   </svg>
 );
+
+/** The Instagram outline in Instagram's own yellow → orange → pink → purple gradient. */
+export const InstagramColorIcon = (p: P) => {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke={`url(#${id})`} strokeWidth="1.8" {...base} {...p}>
+      <defs>
+        <radialGradient id={id} cx="0.3" cy="1.07" r="1.3" gradientUnits="objectBoundingBox">
+          <stop offset="0" stopColor="#feda75" />
+          <stop offset="0.25" stopColor="#fa7e1e" />
+          <stop offset="0.5" stopColor="#d62976" />
+          <stop offset="0.75" stopColor="#962fbf" />
+          <stop offset="1" stopColor="#4f5bd5" />
+        </radialGradient>
+      </defs>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.4" cy="6.6" r="1.1" fill={`url(#${id})`} stroke="none" />
+    </svg>
+  );
+};
 
 export const YouTubeIcon = (p: P) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...base} {...p}>

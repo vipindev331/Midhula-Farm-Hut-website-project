@@ -60,6 +60,7 @@ export function Navbar() {
     { href: "/#fish", label: t.nav.fish },
     { href: "/#farm", label: t.nav.farm },
     { href: "/#videos", label: t.nav.videos },
+    { href: "/#reviews", label: t.nav.reviews },
     { href: "/#contact", label: t.nav.contact },
   ];
 
