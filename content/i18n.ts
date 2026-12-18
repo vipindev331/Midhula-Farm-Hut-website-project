@@ -96,6 +96,18 @@ const en = {
     watch: "Watch on YouTube",
   },
 
+  reviews: {
+    kicker: "Customer reviews",
+    title: "What our customers say",
+    see: "See the review",
+    seeAll: "See all reviews",
+    count: "{n} reviews",
+    overall: "Rated {r} out of 5 from {n} Google reviews",
+    stars: "{n} out of 5 stars",
+    prev: "Previous reviews",
+    next: "More reviews",
+  },
+
   how: {
     kicker: "How to order",
     title: "Three easy steps",
@@ -218,6 +230,18 @@ const ml: Dictionary = {
     play: "വീഡിയോ പ്ലേ ചെയ്യൂ",
     channel: "ചാനൽ സന്ദർശിക്കൂ",
     watch: "യൂട്യൂബിൽ കാണൂ",
+  },
+
+  reviews: {
+    kicker: "ഉപഭോക്തൃ റിവ്യൂകൾ",
+    title: "ഉപഭോക്താക്കൾ പറയുന്നത്",
+    see: "റിവ്യൂ കാണൂ",
+    seeAll: "എല്ലാ റിവ്യൂകളും കാണൂ",
+    count: "{n} റിവ്യൂകൾ",
+    overall: "{n} ഗൂഗിൾ റിവ്യൂകളിൽ നിന്ന് 5-ൽ {r} റേറ്റിംഗ്",
+    stars: "5-ൽ {n} സ്റ്റാർ",
+    prev: "മുമ്പത്തെ റിവ്യൂകൾ",
+    next: "കൂടുതൽ റിവ്യൂകൾ",
   },
 
   how: {

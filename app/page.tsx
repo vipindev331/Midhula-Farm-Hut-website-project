@@ -5,6 +5,7 @@ import { HowToOrder } from "@/components/HowToOrder";
 import { InstagramGrid } from "@/components/InstagramGrid";
 import { Navbar } from "@/components/Navbar";
 import { OurStory } from "@/components/OurStory";
+import { Reviews } from "@/components/Reviews";
 import { TrustStrip } from "@/components/TrustStrip";
 import { VisitFarm } from "@/components/VisitFarm";
 import { YouTubeSection } from "@/components/YouTubeSection";
@@ -48,9 +49,10 @@ export default async function Home() {
         <TrustStrip />
         <FeaturedFish fish={fish} />
         <OurStory />
+        <HowToOrder />
         <InstagramGrid />
         <YouTubeSection />
-        <HowToOrder />
+        <Reviews />
         <VisitFarm />
       </main>
       <Footer year={new Date().getFullYear()} />
