@@ -104,12 +104,12 @@ export function Navbar() {
             <div className="hidden lg:block">
               <LanguageToggle />
             </div>
-            <CartButton />
             <Button href={whatsappLink()} size="sm" className="hidden whitespace-nowrap md:inline-flex" aria-label={t.order}>
               <WhatsAppIcon width={18} height={18} />
               <span className="xl:hidden">WhatsApp</span>
               <span className="hidden xl:inline">{t.order}</span>
             </Button>
+            <CartButton />
             <button
               type="button"
               className="relative grid h-11 w-11 place-items-center rounded-full border border-line bg-surface/70 lg:hidden"
