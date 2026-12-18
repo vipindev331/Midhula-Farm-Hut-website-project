@@ -101,7 +101,9 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <LanguageToggle />
+            <div className="hidden lg:block">
+              <LanguageToggle />
+            </div>
             <CartButton />
             <Button href={whatsappLink()} size="sm" className="hidden whitespace-nowrap md:inline-flex" aria-label={t.order}>
               <WhatsAppIcon width={18} height={18} />
@@ -150,7 +152,8 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <div className="mt-auto">
+        <div className="mt-auto flex flex-col gap-4">
+          <LanguageToggle size="sm" className="self-start" />
           <Button href={whatsappLink()} size="lg" className="w-full">
             <WhatsAppIcon />
             {t.order}

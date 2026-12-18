@@ -2,13 +2,14 @@
 
 import { useLang } from "@/lib/language";
 
-export function LanguageToggle({ className = "" }: { className?: string }) {
+export function LanguageToggle({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" }) {
+  const small = size === "sm";
   const { lang, setLang, t } = useLang();
   return (
     <div
       role="group"
       aria-label={t.langLabel}
-      className={`inline-flex rounded-full border border-line bg-surface/70 p-1 text-xs font-semibold ${className}`}
+      className={`inline-flex rounded-full border border-line bg-surface/70 font-semibold ${small ? "p-0.5 text-[0.7rem]" : "p-1 text-xs"} ${className}`}
     >
       {(
         [
@@ -23,7 +24,7 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
           aria-pressed={lang === code}
           aria-label={full}
           onClick={() => setLang(code)}
-          className={`min-w-10 rounded-full px-3 py-1.5 transition-colors ${
+          className={`rounded-full transition-colors ${small ? "min-w-8 px-2.5 py-1" : "min-w-10 px-3 py-1.5"} ${
             lang === code ? "bg-magenta text-white shadow-[0_0_16px_-4px_rgb(214_51_143/0.8)]" : "text-mist hover:text-silver"
           }`}
         >
