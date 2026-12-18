@@ -2,7 +2,6 @@
 
 import type { Fish } from "@/content/fish";
 import { MAX_QTY, useCart } from "@/lib/cart";
-import { flyToCart } from "@/lib/fly-to-cart";
 import { useLang } from "@/lib/language";
 import { BagIcon } from "./Icons";
 
@@ -73,10 +72,7 @@ export function AddToCart({
   return (
     <button
       type="button"
-      onClick={(e) => {
-        flyToCart(e.currentTarget, fish.slug);
-        add(fish, 1);
-      }}
+      onClick={() => add(fish, 1)}
       aria-label={`${t.cart.add}: ${fish.name.en}`}
       className={`btn btn-outline whitespace-nowrap ${sizing} ${className}`}
     >

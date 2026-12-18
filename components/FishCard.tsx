@@ -56,11 +56,16 @@ export function FishCard({ fish }: { fish: Fish }) {
           {fish.group ? fish.group[lang] : t.fish.categories[fish.category]}
         </span>
         {fish.stock !== "in_stock" ? (
+          // dark, nearly solid pill (like the category label) so it reads on any photo
           <span
-            className={`absolute top-3 right-3 rounded-full px-3 py-1 text-[0.7rem] font-semibold backdrop-blur ${
-              fish.stock === "out_of_stock" ? "bg-[#ff4d5e]/25 text-[#ffb3ba]" : "bg-[#f2b632]/25 text-[#ffe08a]"
+            className={`absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border bg-pond/85 px-3 py-1 text-[0.7rem] font-semibold backdrop-blur ${
+              fish.stock === "out_of_stock" ? "border-[#ff4d5e]/60 text-[#ffb3ba]" : "border-[#f2c85a]/60 text-[#f2c85a]"
             }`}
           >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${fish.stock === "out_of_stock" ? "bg-[#ff4d5e]" : "bg-[#f2c85a]"}`}
+              aria-hidden
+            />
             {fish.stock === "out_of_stock" ? t.fish.outOfStock : t.fish.lowStock}
           </span>
         ) : null}
