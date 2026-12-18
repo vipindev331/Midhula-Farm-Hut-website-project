@@ -23,7 +23,7 @@ export function FishCard({ fish }: { fish: Fish }) {
   const { enquiryLink } = useSite();
   const accent = fish.art.kind === "guppy" || fish.art.kind === "swordtail" ? fish.art.tail[1] : undefined;
   return (
-    <article className="card group relative flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-magenta/60 hover:shadow-[0_20px_60px_-20px_rgba(214,51,143,0.45)]">
+    <article className="card group relative flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-magenta/35 hover:shadow-[0_16px_40px_-20px_rgba(0,0,0,0.6)]">
       <div
         className="relative aspect-[4/3] overflow-hidden"
         style={{

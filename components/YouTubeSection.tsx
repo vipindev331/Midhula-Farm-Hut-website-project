@@ -36,7 +36,7 @@ function VideoCard({ video, index }: { video: Video; index: number }) {
         />
       )}
       <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-      <span className="absolute top-1/2 left-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-magenta text-white shadow-[0_0_40px_-6px_rgba(214,51,143,0.9)] transition-transform duration-300 group-hover:scale-110">
+      <span className="absolute top-1/2 left-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-magenta text-white shadow-[0_0_24px_-8px_rgba(214,51,143,0.45)] transition-transform duration-300 group-hover:scale-110">
         <PlayIcon width={26} height={26} className="translate-x-0.5" />
       </span>
       <span lang={lang} className="absolute inset-x-0 bottom-0 p-4 text-left font-display text-base font-semibold text-white">

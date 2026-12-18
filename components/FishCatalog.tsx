@@ -28,7 +28,7 @@ export function FishCatalog({ fish, groups }: { fish: Fish[]; groups: Group[] })
 
   const chip = (active: boolean) =>
     `shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-      active ? "border-magenta bg-magenta text-white" : "border-line bg-surface text-mist hover:border-mist hover:text-silver"
+      active ? "border-magenta/70 bg-magenta/80 text-white" : "border-line bg-surface text-mist hover:border-mist hover:text-silver"
     }`;
 
   return (

@@ -118,7 +118,7 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => remove(item.slug)}
                         aria-label={`${t.cart.remove}: ${item.name.en}`}
-                        className="-mt-1 -mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-full text-mist hover:bg-surface hover:text-[#ff9aa4]"
+                        className="-mt-1 -mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#ff7a87] transition-colors hover:bg-[#ff4d5e]/12 hover:text-[#ffa3ad]"
                       >
                         <TrashIcon width={16} height={16} />
                       </button>

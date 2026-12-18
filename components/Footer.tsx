@@ -74,7 +74,7 @@ export function Footer({ year }: { year: number }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid h-12 w-12 place-items-center rounded-full border border-line bg-surface text-silver transition-all hover:border-magenta-light hover:text-white hover:shadow-[0_0_24px_-6px_rgba(214,51,143,0.8)]"
+                  className="grid h-12 w-12 place-items-center rounded-full border border-line bg-surface text-silver transition-all hover:border-magenta-light hover:text-white hover:shadow-[0_0_14px_-6px_rgba(214,51,143,0.35)]"
                 >
                   <Icon />
                 </a>

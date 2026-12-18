@@ -25,7 +25,7 @@ export function LanguageToggle({ className = "", size = "md" }: { className?: st
           aria-label={full}
           onClick={() => setLang(code)}
           className={`rounded-full transition-colors ${small ? "min-w-8 px-2.5 py-1" : "min-w-10 px-3 py-1.5"} ${
-            lang === code ? "bg-magenta text-white shadow-[0_0_16px_-4px_rgb(214_51_143/0.8)]" : "text-mist hover:text-silver"
+            lang === code ? "bg-magenta/85 text-white" : "text-mist hover:text-silver"
           }`}
         >
           {label}
